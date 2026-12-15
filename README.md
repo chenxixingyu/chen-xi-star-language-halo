@@ -9,7 +9,7 @@ ChenXiStarLanguage (宸熙星语) is a content-first, dark-technology-inspired t
 - **Required Halo:** `>=2.26.0`
 - **Theme setting name:** `chen-xi-star-language-halo-setting`
 
-> **Validation scope:** this repository provides static validation, package-integrity checks, and Playwright tests against a local HTML fixture. These checks do not install Halo and are not evidence that Halo runtime integration has passed. Before publishing, perform a separate installation and rendering test on a disposable Halo instance with real content and the optional plugins you intend to support.
+> **Validation scope:** this repository provides static validation, package-integrity checks, and Playwright tests against local HTML fixtures. The fixture suite does not install Halo and is not, by itself, evidence of Halo runtime integration. Separately, release 1.0.2 was deployed to and checked on [cxsl.top](https://cxsl.top/) with Halo 2.27.4: 26 browser tests passed, 18 routes returned their expected 200/404 responses, and 18 responsive checks found no horizontal overflow. Real iOS Safari/WeChat browsers and authenticated comment workflows still require separate verification. Before supporting another Halo version or plugin combination, repeat the runtime checks on a disposable instance with your intended content and plugins.
 
 ## Features
 
