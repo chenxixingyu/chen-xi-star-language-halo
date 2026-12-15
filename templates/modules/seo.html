@@ -1,0 +1,57 @@
+<th:block xmlns:th="https://www.thymeleaf.org" th:fragment="metadata (title, description, permalink, image, type, published, modified)"
+  th:with="base=${site.url == null ? '' : site.url.toString().replaceAll('/+$','')},path=${permalink == null ? '/' : permalink},rawCanonical=${#strings.startsWith(path,'http') ? path : base + '/' + path.replaceAll('^/+','')},normalizedCanonical=${rawCanonical.replaceAll('(?<!:)/{2,}','/')},canonicalUrl=${normalizedCanonical == '/' ? '/' : normalizedCanonical.replaceAll('/+$','')},shareImage=${not #strings.isEmpty(image) ? image : (not #strings.isEmpty(theme.config.seo.default_image) ? theme.config.seo.default_image : site.logo)},descriptionText=${#strings.isEmpty(description) ? (site.subtitle ?: site.seo.description) : description}">
+  <th:block th:if="${theme.config.seo.enable_metadata}">
+    <link rel="canonical" th:href="${canonicalUrl}" />
+    <meta property="og:site_name" th:content="${site.title}" />
+    <meta property="og:locale" th:content="${theme.config.seo.og_locale ?: 'zh_CN'}" />
+    <meta property="og:type" th:content="${type == 'article' ? 'article' : 'website'}" />
+    <meta property="og:title" th:content="${title}" />
+    <meta property="og:description" th:content="${descriptionText}" />
+    <meta property="og:url" th:content="${canonicalUrl}" />
+    <meta th:if="${not #strings.isEmpty(shareImage)}" property="og:image" th:content="${#strings.startsWith(shareImage,'http') ? shareImage : base + '/' + shareImage.replaceAll('^/+','')}" />
+    <meta th:if="${type == 'article' and published != null}" property="article:published_time" th:content="${published}" />
+    <meta th:if="${type == 'article' and modified != null}" property="article:modified_time" th:content="${modified}" />
+    <meta name="twitter:card" th:content="${not #strings.isEmpty(shareImage) ? 'summary_large_image' : 'summary'}" />
+    <meta name="twitter:title" th:content="${title}" />
+    <meta name="twitter:description" th:content="${descriptionText}" />
+    <meta th:if="${not #strings.isEmpty(shareImage)}" name="twitter:image" th:content="${#strings.startsWith(shareImage,'http') ? shareImage : base + '/' + shareImage.replaceAll('^/+','')}" />
+  </th:block>
+  <th:block th:if="${theme.config.seo.enable_structured_data}">
+    <script type="application/ld+json" th:inline="javascript" th:if="${type == 'article'}">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": /*[[${title}]]*/ "",
+        "description": /*[[${descriptionText}]]*/ "",
+        "mainEntityOfPage": /*[[${canonicalUrl}]]*/ "",
+        "url": /*[[${canonicalUrl}]]*/ "",
+        "image": /*[[${not #strings.isEmpty(shareImage) ? (#strings.startsWith(shareImage,'http') ? shareImage : base + '/' + shareImage.replaceAll('^/+','')) : null}]]*/ null,
+        "datePublished": /*[[${published != null ? published.toString() : null}]]*/ null,
+        "dateModified": /*[[${modified != null ? modified.toString() : published != null ? published.toString() : null}]]*/ null,
+        "author": {"@type": "Person", "name": /*[[${post.owner.displayName}]]*/ ""},
+        "publisher": {"@type": "Organization", "name": /*[[${site.title}]]*/ ""},
+        "inLanguage": /*[[${#locale.toLanguageTag()}]]*/ "zh-CN"
+      }
+    </script>
+    <script type="application/ld+json" th:inline="javascript" th:if="${type == 'website'}">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": /*[[${site.title}]]*/ "",
+        "description": /*[[${descriptionText}]]*/ "",
+        "url": /*[[${canonicalUrl}]]*/ "",
+        "inLanguage": /*[[${#locale.toLanguageTag()}]]*/ "zh-CN"
+      }
+    </script>
+    <script type="application/ld+json" th:inline="javascript" th:if="${type != 'website'}">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": /*[[#{seo.breadcrumbHome}]]*/ "Home", "item": /*[[${base}]]*/ ""},
+          {"@type": "ListItem", "position": 2, "name": /*[[${title}]]*/ "", "item": /*[[${canonicalUrl}]]*/ ""}
+        ]
+      }
+    </script>
+  </th:block>
+</th:block>

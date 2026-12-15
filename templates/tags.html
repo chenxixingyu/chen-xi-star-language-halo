@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|#{tags.title} - ${site.title}|">Tags</title><th:block th:replace="~{modules/seo :: metadata(title=#{tags.title}, description=#{tags.description}, permalink=${site.routes.tagsUri}, image=null, type='page', published=null, modified=null)}" /></head>
+  <th:block th:fragment="content">
+    <section class="page-hero compact-hero"><div class="container"><span class="eyebrow" th:text="#{nav.tags}">Tags</span><h1 th:text="#{tags.title}">Tags</h1><p th:text="#{tags.description}">Description</p></div></section>
+    <section class="container section" th:with="tagList=${tagFinder.list(1, 100)}">
+      <div class="tag-cloud" th:if="${not #lists.isEmpty(tagList.items)}"><a class="tag-pill" th:each="tagItem : ${tagList.items}" th:href="@{${tagItem.status.permalink}}" th:style="|--tag-color:${tagItem.spec.color ?: '#8b7cf6'}|"><span th:text="|#${tagItem.spec.displayName}|">Tag</span><small th:text="${tagItem.postCount}">0</small></a></div>
+      <th:block th:if="${#lists.isEmpty(tagList.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+    </section>
+  </th:block>
+</html>

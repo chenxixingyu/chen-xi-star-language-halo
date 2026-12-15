@@ -1,0 +1,17 @@
+<section xmlns:th="https://www.thymeleaf.org" th:fragment="preferences" class="reading-preferences card" th:if="${theme.config.preferences.enabled}" aria-labelledby="reading-preferences-title">
+  <div class="preference-heading"><h2 id="reading-preferences-title" th:text="#{preferences.title}">Reading preferences</h2><button type="button" class="text-button" data-preferences-reset th:text="#{preferences.reset}">Reset</button></div>
+  <div class="preference-controls">
+    <div class="preference-group" role="group" th:aria-label="#{preferences.fontSize}">
+      <span th:text="#{preferences.fontSize}">Text size</span>
+      <button class="icon-button" type="button" data-font-decrease th:aria-label="#{preferences.decrease}">A−</button>
+      <output data-font-size-output aria-live="polite">17</output>
+      <button class="icon-button" type="button" data-font-increase th:aria-label="#{preferences.increase}">A+</button>
+    </div>
+    <div class="preference-group" role="group" th:aria-label="#{preferences.width}">
+      <span th:text="#{preferences.width}">Width</span>
+      <button type="button" class="chip-button" data-reading-width="standard" th:text="#{preferences.standard}">Standard</button>
+      <button type="button" class="chip-button" data-reading-width="wide" th:text="#{preferences.wide}">Wide</button>
+    </div>
+    <button th:if="${theme.config.preferences.focus_mode}" type="button" class="chip-button" data-focus-toggle aria-pressed="false" th:text="#{preferences.focus}">Focus</button>
+  </div>
+</section>

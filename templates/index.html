@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head">
+    <title th:text="${site.title}">Home</title>
+    <th:block th:replace="~{modules/seo :: metadata(title=${site.title}, description=${site.seo.description ?: site.subtitle ?: theme.config.hero.subtitle}, permalink='/', image=null, type='website', published=null, modified=null)}" />
+    <meta th:if="${theme.config.seo.enable_metadata}" name="description" th:content="${site.seo.description ?: site.subtitle ?: theme.config.hero.subtitle}" />
+    <link rel="alternate" type="application/rss+xml" th:title="${site.title}" th:href="@{${theme.config.social.rss_url ?: '/rss.xml'}}" />
+  </head>
+  <th:block th:fragment="content" th:with="homeOrder=${theme.config.home.order == null ? {'hero','featured','latest','categories','tags','stats','random','portfolio','docs','series','subscribe'} : theme.config.home.order},homeCategoryTree=${categoryFinder.listAsTree()},homeTags=${tagFinder.list(1, theme.config.home.tag_limit ?: 30)},homeStats=${siteStatsFinder.getStats()},featuredPost=${not #strings.isEmpty(theme.config.home.featured_post) ? postFinder.getByName(theme.config.home.featured_post) : null}">
+    <h1 th:if="${not #lists.contains(homeOrder, 'hero')}" class="sr-only" th:text="${site.title}">Site</h1>
+    <div id="home-modules" class="home-modules" data-home-modules>
+      <th:block th:each="module : ${homeOrder}">
+        <section th:if="${module == 'hero'}" class="home-hero" data-home-module="hero" th:with="primaryPage=${not #strings.isEmpty(theme.config.hero.primary_page) ? singlePageFinder.getByName(theme.config.hero.primary_page) : null},secondaryPage=${not #strings.isEmpty(theme.config.hero.secondary_page) ? singlePageFinder.getByName(theme.config.hero.secondary_page) : null}">
+          <img th:if="${not #strings.isEmpty(theme.config.hero.background)}" class="home-hero-background" th:src="${theme.config.hero.background}" alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
+          <picture th:if="${#strings.isEmpty(theme.config.hero.background)}">
+            <source media="(max-width: 640px)" th:srcset="@{/assets/images/original-mascot-mobile.webp?v={version}(version=${theme.spec.version})}" />
+            <img class="home-hero-background" th:src="@{/assets/images/original-mascot-desktop.webp?v={version}(version=${theme.spec.version})}" alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
+          </picture>
+          <div class="home-hero-overlay" aria-hidden="true"></div>
+          <div class="container home-hero-content">
+            <span class="eyebrow" th:text="${site.subtitle ?: site.title}">ChenXiStarLanguage</span>
+            <h1 th:text="${theme.config.hero.title ?: site.title}">Site title</h1>
+            <p th:text="${theme.config.hero.subtitle ?: site.subtitle}">Site subtitle</p>
+            <div class="button-row hero-actions">
+              <a th:if="${not #strings.isEmpty(theme.config.hero.primary_label) and (primaryPage != null or not #strings.isEmpty(theme.config.hero.primary_url))}" class="button button-primary" th:href="@{${primaryPage != null ? primaryPage.status.permalink : theme.config.hero.primary_url}}" th:text="${theme.config.hero.primary_label}">Explore</a>
+              <a th:if="${not #strings.isEmpty(theme.config.hero.secondary_label) and (secondaryPage != null or not #strings.isEmpty(theme.config.hero.secondary_url))}" class="button button-secondary" th:href="@{${secondaryPage != null ? secondaryPage.status.permalink : theme.config.hero.secondary_url}}" th:text="${theme.config.hero.secondary_label}">About</a>
+            </div>
+            <dl class="hero-stats" th:if="${theme.config.hero.show_stats and homeStats != null}">
+              <div><dt th:text="#{stats.posts}">Posts</dt><dd th:text="${homeStats.post}">0</dd></div>
+              <div><dt th:text="#{stats.categories}">Categories</dt><dd th:text="${homeStats.category}">0</dd></div>
+              
+            </dl>
+            <a th:if="${theme.config.hero.show_scroll_hint}" class="scroll-hint" href="#home-modules" th:text="#{home.scroll}">Scroll</a>
+          </div>
+        </section>
+
+        <section th:if="${module == 'featured'}" class="container section home-section" data-home-module="featured" th:with="featuredResult=${postFinder.list({page: 1, size: theme.config.home.featured_limit ?: 4, pinned: true, sort: {'spec.publishTime,desc'}})},featuredName=${featuredPost != null ? featuredPost.metadata.name : ''}">
+          <div class="section-heading"><div><span class="eyebrow" th:text="#{home.readMore}">Read</span><h2 th:text="#{home.featured}">Featured</h2><p th:text="#{home.featuredDescription}">Description</p></div><a class="text-link" th:href="@{${site.routes.archivesUri}}" th:text="#{home.viewAll}">View all</a></div>
+          <div class="featured-layout" th:if="${featuredPost != null or not #lists.isEmpty(featuredResult.items)}">
+            <div th:if="${featuredPost != null}" class="featured-primary"><th:block th:replace="~{modules/post-card :: card(item=${featuredPost}, style='list')}" /></div>
+            <div class="post-grid cards-grid"><th:block th:each="item, featuredStat : ${featuredResult.items}"><th:block th:if="${item.metadata.name != featuredName and featuredStat.count <= theme.config.home.featured_limit}"><th:block th:replace="~{modules/post-card :: card(item=${item}, style='grid')}" /></th:block></th:block></div>
+          </div>
+          <th:block th:if="${featuredPost == null and #lists.isEmpty(featuredResult.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=#{home.featured}, description=#{empty.description})}" /></th:block>
+        </section>
+
+        <section th:if="${module == 'latest'}" class="container section home-section" data-home-module="latest">
+          <div class="section-heading"><div><span class="eyebrow" th:text="${site.title}">Site</span><h2 th:text="#{home.latest}">Latest</h2><p th:text="#{home.latestDescription}">Description</p></div><a class="text-link" th:href="@{${site.routes.archivesUri}}" th:text="#{home.viewAll}">View all</a></div>
+          <div class="post-grid" th:classappend="|cards-${theme.config.cards.style ?: 'grid'}|" th:if="${not #lists.isEmpty(posts.items)}"><th:block th:each="item : ${posts.items}"><th:block th:replace="~{modules/post-card :: card(item=${item}, style=${theme.config.cards.style ?: 'grid'})}" /></th:block></div>
+          <th:block th:if="${#lists.isEmpty(posts.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+          <th:block th:replace="~{modules/pagination :: pagination(page=${posts})}" />
+        </section>
+
+        <section th:if="${module == 'categories'}" class="container section home-section" data-home-module="categories">
+          <div class="section-heading"><div><span class="eyebrow" th:text="#{nav.categories}">Categories</span><h2 th:text="#{home.categories}">Categories</h2><p th:text="#{home.categoriesDescription}">Description</p></div><a class="text-link" th:href="@{${site.routes.categoriesUri}}" th:text="#{home.viewAll}">View all</a></div>
+          <th:block th:if="${not #lists.isEmpty(homeCategoryTree)}"><th:block th:replace="~{modules/category-tree :: tree(nodes=${homeCategoryTree})}" /></th:block>
+          <th:block th:if="${#lists.isEmpty(homeCategoryTree)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+        </section>
+
+        <section th:if="${module == 'tags'}" class="container section home-section" data-home-module="tags">
+          <div class="section-heading"><div><span class="eyebrow" th:text="#{nav.tags}">Tags</span><h2 th:text="#{home.tags}">Tags</h2><p th:text="#{home.tagsDescription}">Description</p></div><a class="text-link" th:href="@{${site.routes.tagsUri}}" th:text="#{home.viewAll}">View all</a></div>
+          <div class="tag-cloud" th:if="${not #lists.isEmpty(homeTags.items)}"><a class="tag-pill" th:each="tagItem : ${homeTags.items}" th:href="@{${tagItem.status.permalink}}" th:style="|--tag-color:${tagItem.spec.color ?: '#8b7cf6'}|"><span th:text="|#${tagItem.spec.displayName}|">Tag</span><small th:text="${tagItem.postCount}">0</small></a></div>
+          <th:block th:if="${#lists.isEmpty(homeTags.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+        </section>
+
+        <section th:if="${module == 'stats' and homeStats != null}" class="container section home-section stats-section" data-home-module="stats">
+          <div class="section-heading"><div><span class="eyebrow" th:text="${site.title}">Site</span><h2 th:text="#{home.stats}">Statistics</h2><p th:text="#{home.statsDescription}">Description</p></div></div>
+          <dl class="stats-grid"><div><dt th:text="#{stats.posts}">Posts</dt><dd th:text="${homeStats.post}">0</dd></div><div><dt th:text="#{stats.categories}">Categories</dt><dd th:text="${homeStats.category}">0</dd></div><div><dt th:text="#{stats.comments}">Comments</dt><dd th:text="${homeStats.comment}">0</dd></div><div><dt th:text="#{stats.visits}">Visits</dt><dd th:text="${homeStats.visit}">0</dd></div></dl>
+        </section>
+
+        <section th:if="${module == 'random'}" class="container section home-section" data-home-module="random" th:with="randomResult=${postFinder.random((theme.config.home.random_limit ?: 4) + 1)}">
+          <div class="section-heading"><div><span class="eyebrow" th:text="#{home.random}">Random</span><h2 th:text="#{home.random}">Random</h2><p th:text="#{home.randomDescription}">Description</p></div></div>
+          <div class="post-grid cards-grid" th:if="${not #lists.isEmpty(randomResult)}"><th:block th:each="item, randomStat : ${randomResult}"><th:block th:if="${randomStat.count <= (theme.config.home.random_limit ?: 4) and (featuredPost == null or item.metadata.name != featuredPost.metadata.name)}"><th:block th:replace="~{modules/post-card :: card(item=${item}, style='grid')}" /></th:block></th:block></div>
+          <th:block th:if="${#lists.isEmpty(randomResult)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+        </section>
+
+        <th:block th:if="${module == 'portfolio'}"><th:block th:replace="~{modules/portfolio :: portfolio}" /></th:block>
+
+        <section th:if="${module == 'docs'}" class="container section home-section" data-home-module="docs" th:with="docsRoot=${theme.config.docs.root},docsCategory=${not #strings.isEmpty(theme.config.docs.root) ? categoryFinder.getByName(theme.config.docs.root) : null},docsResult=${not #strings.isEmpty(theme.config.docs.root) ? postFinder.list({page: 1, size: theme.config.docs.limit ?: 200, categoryName: theme.config.docs.root, sort: {'spec.publishTime,desc'}}) : null},defaultDocsDescription=#{home.docsDescription},defaultDocsRoot=#{docs.root}">
+          <div class="section-heading"><div><span class="eyebrow" th:text="#{nav.docs}">Documentation</span><h2 th:text="#{home.docs}">Documentation</h2><p th:text="${docsCategory != null and not #strings.isEmpty(docsCategory.spec.description) ? docsCategory.spec.description : defaultDocsDescription}">Description</p></div><a th:if="${docsCategory != null}" class="text-link" th:href="@{${docsCategory.status.permalink}}" th:text="#{home.viewAll}">View all</a></div>
+          <div class="docs-home card" th:if="${docsResult != null and not #lists.isEmpty(docsResult.items)}">
+            <div class="docs-home-summary"><strong th:text="${docsCategory != null ? docsCategory.spec.displayName : defaultDocsRoot}">Documentation</strong><span class="badge" th:text="#{categories.count(${docsResult.total})}">0</span><p th:text="#{home.docsDescription}">Description</p></div>
+            <div><h3 th:text="#{docs.recent}">Recently updated</h3><ol class="recent-docs" data-docs-recent th:attr="data-recent-limit=${theme.config.docs.recent_limit}"><li th:each="item : ${docsResult.items}" th:attr="data-doc-modified=${item.status.lastModifyTime != null ? item.status.lastModifyTime.toEpochMilli() : 0}"><a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">Document</a><time th:datetime="${item.status.lastModifyTime ?: item.spec.publishTime}" th:text="${#temporals.format(item.status.lastModifyTime ?: item.spec.publishTime, 'yyyy-MM-dd')}">Date</time></li></ol></div>
+          </div>
+          <th:block th:if="${docsResult == null or #lists.isEmpty(docsResult.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=#{home.docs}, description=#{empty.noDocs})}" /></th:block>
+        </section>
+
+        <section th:if="${module == 'series'}" class="container section home-section" data-home-module="series"><th:block th:replace="~{modules/series :: series(currentPost=null)}" /></section>
+
+        <section th:if="${module == 'subscribe'}" class="container section home-section" data-home-module="subscribe" th:with="defaultSubscribeTitle=#{rss.title},defaultSubscribeDescription=#{rss.description}">
+          <div class="subscribe-cta card"><div><span class="eyebrow" th:text="#{home.subscribe}">Subscribe</span><h2 th:text="${theme.config.home.subscribe_title ?: defaultSubscribeTitle}">Subscribe</h2><p th:text="${theme.config.home.subscribe_description ?: defaultSubscribeDescription}">Description</p></div><a class="button button-primary" th:href="@{${theme.config.home.subscribe_url ?: '/rss.xml'}}" th:text="${theme.config.home.subscribe_button ?: defaultSubscribeTitle}">RSS</a></div>
+        </section>
+      </th:block>
+    </div>
+  </th:block>
+</html>

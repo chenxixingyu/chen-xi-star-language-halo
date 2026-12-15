@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head" th:with="linksDescription=#{links.description}"><title th:text="|${singlePage.spec.title} - ${site.title}|">Links</title><th:block th:replace="~{modules/seo :: metadata(title=${singlePage.spec.title}, description=${singlePage.status.excerpt ?: linksDescription}, permalink=${singlePage.status.permalink}, image=${singlePage.spec.cover}, type='page', published=${singlePage.spec.publishTime}, modified=${singlePage.status.lastModifyTime})}" /></head>
+  <th:block th:fragment="content" th:with="linkItems=${theme.config.links.items},linkGroups=${#lists.isEmpty(linkItems) ? {} : #sets.toSet(linkItems.![group])},linksDescription=#{links.description}">
+    <section class="page-hero compact-hero"><div class="container"><span class="eyebrow" th:text="#{nav.links}">Links</span><h1 th:text="${singlePage.spec.title}">Links</h1><p th:text="${singlePage.status.excerpt ?: linksDescription}">Description</p></div></section>
+    <div class="container page-intro prose" th:if="${not #strings.isEmpty(singlePage.content.content)}" th:utext="${singlePage.content.content}"></div>
+    <div class="container section link-groups" th:if="${not #lists.isEmpty(linkItems)}">
+      <section class="link-group" th:each="groupName : ${linkGroups}"><h2 th:text="${groupName}">Group</h2><div class="links-grid"><article class="link-card card" th:each="link : ${linkItems}" th:if="${link.group == groupName}"><img th:if="${not #strings.isEmpty(link.avatar)}" th:src="${link.avatar}" alt="" width="64" height="64" loading="lazy" decoding="async" /><span th:if="${#strings.isEmpty(link.avatar)}" class="avatar-fallback avatar-large" aria-hidden="true" th:text="${#strings.substring(link.name,0,1)}">L</span><div><h3 th:text="${link.name}">Name</h3><p th:text="${link.description}">Description</p><a class="text-link" th:href="${link.url}" target="_blank" rel="noopener noreferrer" th:text="#{links.visit(${link.name})}" th:aria-label="#{social.external(${link.name})}">Visit</a></div></article></div></section>
+    </div>
+    <div class="container section" th:if="${#lists.isEmpty(linkItems)}"><th:block th:replace="~{modules/empty-state :: empty(title=#{empty.noLinks}, description=null)}" /></div>
+  </th:block>
+</html>

@@ -1,0 +1,48 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: chen-xi-star-language-halo
+spec:
+  displayName: 宸熙星语 ChenXiStarLanguage
+  author:
+    name: 宸熙星语
+  description: 暗色科技感、内容优先的 Halo 综合主题，支持博客、杂志、文档、专题与作品集。
+  logo: /templates/assets/images/original-mascot-avatar.png
+  settingName: chen-xi-star-language-halo-setting
+  configMapName: chen-xi-star-language-halo-configmap
+  customTemplates:
+    post:
+      - name: 文档文章
+        description: 带文档树、文档导航和阅读工具的文档文章模板。
+        screenshot: /templates/assets/images/original-template-previews/post-documentation.jpg
+        file: post_documentation.html
+      - name: 宽屏文章
+        description: 适合长文、表格与代码内容的宽屏文章模板。
+        screenshot: /templates/assets/images/original-template-previews/post-wide.jpg
+        file: post_wide.html
+    category:
+      - name: 文档分类
+        description: 带多级文档侧栏和最近更新列表的分类模板。
+        screenshot: /templates/assets/images/original-template-previews/category-documentation.jpg
+        file: category_documentation.html
+    page:
+      - name: 关于页面
+        description: 品牌介绍、创作者信息与页面正文。
+        screenshot: /templates/assets/images/original-template-previews/page-about.jpg
+        file: page_about.html
+      - name: 友情链接
+        description: 按分组展示后台配置的友情链接。
+        screenshot: /templates/assets/images/original-template-previews/page-links.jpg
+        file: page_links.html
+      - name: 作品集
+        description: 支持手工项目卡片与分类驱动项目的作品集模板。
+        screenshot: /templates/assets/images/original-template-previews/page-portfolio.jpg
+        file: page_portfolio.html
+      - name: 专题系列
+        description: 展示由分类或标签组织的专题文章目录。
+        screenshot: /templates/assets/images/original-template-previews/page-series.jpg
+        file: page_series.html
+  version: 1.0.1
+  requires: ">=2.26.0"
+  license:
+    - name: Private

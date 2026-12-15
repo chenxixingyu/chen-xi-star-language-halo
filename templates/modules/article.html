@@ -1,0 +1,52 @@
+<article xmlns:th="https://www.thymeleaf.org" th:fragment="article (post, documentation, wide)" class="article-page" th:classappend="${wide or #annotations.getOrDefault(post, 'wide_layout', 'false') == 'true'} ? ' article-wide'" th:with="wordCount=${post.content.raw.length()},readingMinutes=${wordCount < 400 ? 1 : (wordCount / 400) + 1},postCursor=${not documentation and theme.config.reading.previous_next ? postFinder.cursor(post.metadata.name) : null}">
+  <header class="article-header container">
+    <nav class="breadcrumb" th:aria-label="#{accessibility.breadcrumb}"><a th:href="@{/}" th:text="#{seo.breadcrumbHome}">Home</a><span aria-hidden="true">/</span><a th:if="${not #lists.isEmpty(post.categories)}" th:href="@{${post.categories[0].status.permalink}}" th:text="${post.categories[0].spec.displayName}">Category</a></nav>
+    <div class="post-card-eyebrow article-eyebrow"><span th:if="${post.spec.pinned}" class="badge" th:text="#{post.pinned}">Pinned</span><a th:each="articleCategory : ${post.categories}" th:href="@{${articleCategory.status.permalink}}" th:text="${articleCategory.spec.displayName}">Category</a></div>
+    <h1 th:text="${post.spec.title}">Post title</h1>
+    <p th:if="${not #strings.isEmpty(post.status.excerpt)}" class="article-excerpt" th:text="${post.status.excerpt}">Excerpt</p>
+    <div class="article-meta">
+      <a class="post-card-author" th:if="${post.owner != null}" th:href="@{${post.owner.permalink}}"><img th:if="${not #strings.isEmpty(post.owner.avatar)}" th:src="${post.owner.avatar}" th:alt="#{author.avatar(${post.owner.displayName})}" width="40" height="40" decoding="async" /><span th:if="${#strings.isEmpty(post.owner.avatar)}" class="avatar-fallback" aria-hidden="true" th:text="${#strings.substring(post.owner.displayName,0,1)}">A</span><span th:text="${post.owner.displayName}">Author</span></a>
+      <time th:datetime="${post.spec.publishTime}" th:text="${#temporals.format(post.spec.publishTime, 'yyyy-MM-dd')}">Date</time>
+      <span data-word-count th:text="#{post.words(${wordCount})}">Words</span>
+      <span data-reading-time th:text="#{post.readingTime(${readingMinutes})}">Minutes</span>
+      <span th:text="#{post.views(${post.stats.visit})}">Views</span>
+      <span th:text="#{post.comments(${post.stats.comment})}">Comments</span>
+    </div>
+  </header>
+  <div class="container"><img th:if="${#annotations.getOrDefault(post, 'hide_cover', 'false') != 'true' and not #strings.isEmpty(post.spec.cover)}" class="article-cover" th:src="${post.spec.cover}" th:srcset="|${thumbnail.gen(post.spec.cover, 'm')} 800w, ${thumbnail.gen(post.spec.cover, 'l')} 1200w, ${thumbnail.gen(post.spec.cover, 'xl')} 1600w|" sizes="(max-width: 1200px) 100vw, 1200px" th:alt="#{post.cover(${post.spec.title})}" width="1600" height="900" decoding="async" /></div>
+  <div class="container"><th:block th:replace="~{modules/reading-preferences :: preferences}" /></div>
+  <div class="container article-layout">
+    <div class="article-main">
+      <div class="prose" data-article-content th:utext="${post.content.content}"></div>
+      <div class="post-card-tags article-tags"><a th:each="articleTag : ${post.tags}" th:href="@{${articleTag.status.permalink}}" th:text="|#${articleTag.spec.displayName}|">Tag</a></div>
+      <div class="article-actions button-row">
+        <button th:if="${theme.config.reading.share}" class="button button-secondary" type="button" data-share th:attr="data-title=${post.spec.title}"><span th:text="#{post.share}">Share</span></button>
+        <button th:if="${theme.config.reading.share}" class="button button-secondary" type="button" data-copy-link th:text="#{post.copyLink}">Copy link</button>
+        <button th:if="${theme.config.donation.enabled and (not #strings.isEmpty(theme.config.donation.wechat_qr) or not #strings.isEmpty(theme.config.donation.alipay_qr))}" class="button button-primary" type="button" data-donation-open aria-controls="donation-dialog" aria-haspopup="dialog" th:text="#{post.donate}">Donate</button>
+        <button class="button button-quiet print-button" type="button" data-print th:text="#{post.print}">Print</button>
+      </div>
+      <section th:if="${theme.config.post_sidebar.show_author and post.owner != null}" class="author-card card" th:with="noBio=#{author.noBio}">
+        <img th:if="${not #strings.isEmpty(post.owner.avatar)}" th:src="${post.owner.avatar}" th:alt="#{author.avatar(${post.owner.displayName})}" width="80" height="80" loading="lazy" decoding="async" /><span th:if="${#strings.isEmpty(post.owner.avatar)}" class="avatar-fallback avatar-large" aria-hidden="true" th:text="${#strings.substring(post.owner.displayName,0,1)}">A</span>
+        <div><span class="eyebrow" th:text="#{post.aboutAuthor}">About</span><h2><a th:href="@{${post.owner.permalink}}" th:text="${post.owner.displayName}">Author</a></h2><p th:text="${#strings.isEmpty(post.owner.bio) ? noBio : post.owner.bio}">Bio</p></div>
+      </section>
+      <th:block th:if="${documentation}"><th:block th:replace="~{modules/docs-navigation :: navigation(docs=${documentationPosts}, currentPost=${post.metadata.name})}" /></th:block>
+      <nav th:if="${not documentation and theme.config.reading.previous_next and postCursor != null}" class="post-navigation" th:aria-label="#{accessibility.pagination}">
+        <a th:if="${postCursor.previous != null}" th:href="@{${postCursor.previous.status.permalink}}"><small th:text="#{post.previous}">Previous</small><span th:text="${postCursor.previous.spec.title}">Previous post</span></a><span th:if="${postCursor.previous == null}"><small th:text="#{post.previous}">Previous</small><span th:text="#{post.noPrevious}">None</span></span>
+        <a th:if="${postCursor.next != null}" th:href="@{${postCursor.next.status.permalink}}"><small th:text="#{post.next}">Next</small><span th:text="${postCursor.next.spec.title}">Next post</span></a><span th:if="${postCursor.next == null}"><small th:text="#{post.next}">Next</small><span th:text="#{post.noNext}">None</span></span>
+      </nav>
+      <th:block th:replace="~{modules/series :: series(currentPost=${post})}" />
+      <th:block th:replace="~{modules/related-posts :: related(post=${post})}" />
+      <section th:if="${haloCommentEnabled and post.spec.allowComment}" class="comments-section" aria-labelledby="comments-title"><h2 id="comments-title" th:text="#{post.commentsTitle}">Comments</h2><p th:text="#{post.commentsDescription}">Description</p><halo:comment group="content.halo.run" kind="Post" th:attr="name=${post.metadata.name}" /></section>
+    </div>
+    <aside th:if="${theme.config.post_sidebar.show_toc and #annotations.getOrDefault(post, 'hide_toc', 'false') != 'true'}" class="article-sidebar" th:aria-label="#{accessibility.toc}">
+      <nav class="toc card" data-toc-container><h2 th:text="#{post.toc}">On this page</h2><div data-toc><p class="toc-empty" th:text="#{post.tocEmpty}">No headings</p></div></nav>
+    </aside>
+  </div>
+  <dialog th:if="${theme.config.donation.enabled}" id="donation-dialog" class="donation-dialog" data-donation-dialog th:aria-label="#{post.donationTitle}">
+    <div class="dialog-heading"><h2 th:text="#{post.donationTitle}">Thank you</h2><button class="icon-button" type="button" data-close-dialog th:aria-label="#{accessibility.closeDialog}">×</button></div>
+    <p th:text="${theme.config.donation.message}">Thank you</p><div class="donation-grid">
+      <figure th:if="${not #strings.isEmpty(theme.config.donation.wechat_qr)}"><img th:src="${theme.config.donation.wechat_qr}" th:alt="#{post.wechat}" width="320" height="320" loading="lazy" decoding="async" /><figcaption th:text="#{post.wechat}">WeChat</figcaption></figure>
+      <figure th:if="${not #strings.isEmpty(theme.config.donation.alipay_qr)}"><img th:src="${theme.config.donation.alipay_qr}" th:alt="#{post.alipay}" width="320" height="320" loading="lazy" decoding="async" /><figcaption th:text="#{post.alipay}">Alipay</figcaption></figure>
+    </div>
+  </dialog>
+</article>

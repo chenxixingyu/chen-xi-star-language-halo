@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|#{error.500.title} - ${site.title}|">Server error</title><meta name="robots" content="noindex" /></head>
+  <th:block th:fragment="content"><section class="error-page container"><span class="error-code">500</span><h1 th:text="#{error.500.title}">Server error</h1><p th:text="#{error.500.description}">Server error</p><div class="button-row"><a class="button button-primary" th:href="@{/}" th:text="#{error.backHome}">Home</a><button class="button button-secondary" type="button" data-retry th:text="#{error.retry}">Retry</button></div></section></th:block>
+</html>

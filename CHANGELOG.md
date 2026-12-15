@@ -1,0 +1,46 @@
+# Changelog / 更新日志
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+本项目的重要变更记录于此。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [Unreleased] / 未发布
+
+### Added / 新增
+
+- Added bilingual project, contribution, conduct, security, issue, and pull-request documentation. / 增加双语项目、贡献、行为准则、安全、Issue 与 PR 文档。
+- Added static validation, deterministic ZIP packaging, SHA256 verification, CI artifact upload, and Playwright fixture acceptance coverage. / 增加静态校验、确定性 ZIP 打包、SHA256 验证、CI 产物上传和 Playwright fixture 验收覆盖。
+
+### Verification boundary / 验证边界
+
+- Repository checks are static checks and local browser-fixture tests only; no Halo runtime test is claimed. / 仓库检查仅包括静态检查和本地浏览器 fixture 测试，不声明 Halo 运行测试已通过。
+- The manifest, package metadata, documentation, and root license consistently declare private, all-rights-reserved terms. Asset provenance and legal review remain the distributor's responsibility. / 清单、包元数据、文档和根许可证统一为私有、保留所有权利的条款；素材来源确认和法律审查仍由分发方负责。
+
+## [1.0.1] - 2026-12-15
+
+### Added / 新增
+
+- Added automatic registration links, optional registration icons, and a footer attribution toggle. / 增加自动备案链接、可选备案图标和页脚版权链接开关。
+- Added current-page login return links and a clearer gradient login action. / 增加当前页面登录返回链接和更清晰的渐变登录按钮。
+
+### Fixed / 修复
+
+- Fixed mobile footer wrapping, copyright year formatting, and mobile drawer backdrop behavior. / 修复移动端页脚换行、版权年份格式和移动菜单遮罩行为。
+- Fixed empty Thymeleaf attributes that broke portfolio pages when covers were configured. / 修复配置作品封面后由空 Thymeleaf 属性导致的页面中断。
+- Fixed friend-link group filtering and improved homepage descriptions and default share-image fallbacks. / 修复友情链接分组筛选，并完善首页描述和默认分享图回退。
+- Improved light and dark contrast for search and comment plugin controls without changing plugin assets. / 在不修改插件资源的情况下改善搜索和评论控件的深浅色对比度。
+- Removed temporary asset cache suffixes and added validation for empty Thymeleaf expressions. / 移除临时资源缓存后缀，并增加空 Thymeleaf 表达式校验。
+
+## [1.0.0] - 2026-12-13
+
+### Added / 新增
+
+- Declared the initial ChenXiStarLanguage theme manifest for Halo `>=2.26.0`. / 声明适用于 Halo `>=2.26.0` 的宸熙星语初始主题清单。
+- Declared 23 setting groups and post, single-page, and category annotations. / 声明 23 个设置分组以及文章、独立页面和分类注解。
+- Declared seven custom post, category, and single-page templates with local preview images. / 声明 7 个文章、分类和独立页面自定义模板及本地预览图。
+- Added matching English and Chinese message catalogs. / 增加键一致的中英文消息目录。
+- Added content, taxonomy, author, archive, error, documentation, series, and portfolio template structure. / 增加内容、分类体系、作者、归档、错误、文档、专题和作品集模板结构。
+
+[Unreleased]: #unreleased--未发布
+[1.0.1]: #101---2026-12-15
+[1.0.0]: #100---2026-12-13

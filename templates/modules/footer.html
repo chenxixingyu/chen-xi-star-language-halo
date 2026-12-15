@@ -1,0 +1,41 @@
+<footer xmlns:th="https://www.thymeleaf.org" th:fragment="footer" class="site-footer" th:with="footerMenu=${not #strings.isEmpty(theme.config.footer.menu_name) ? menuFinder.getByName(theme.config.footer.menu_name) : null},footerPages=${theme.config.footer.show_pages ? singlePageFinder.list(1, 8) : null},footerStats=${theme.config.footer.show_stats ? siteStatsFinder.getStats() : null},allTags=${theme.config.footer.show_stats ? tagFinder.list(1, 1) : null}">
+  <div class="container footer-grid">
+    <section class="footer-brand">
+      <a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name" th:text="${site.title}">Site</span></a>
+      <p th:if="${not #strings.isEmpty(site.subtitle)}" th:text="${site.subtitle}">Subtitle</p>
+      <th:block th:replace="~{modules/social-links :: social}" />
+    </section>
+    <section th:if="${not #lists.isEmpty(theme.config.footer.link_groups)}" th:each="group : ${theme.config.footer.link_groups}" class="footer-column">
+      <h2 th:text="${group.title}">Quick links</h2>
+      <ul><li th:each="link : ${group.links}"><a th:href="@{${link.url}}" th:text="${link.name}" th:target="${#strings.startsWith(link.url,'http') ? '_blank' : null}" th:rel="${#strings.startsWith(link.url,'http') ? 'noopener noreferrer' : null}">Link</a></li></ul>
+    </section>
+    <section th:if="${footerMenu != null}" class="footer-column">
+      <h2 th:text="${footerMenu.spec.displayName}">Menu</h2>
+      <ul><li th:each="item : ${footerMenu.menuItems}"><a th:href="@{${item.status.href}}" th:text="${item.status.displayName}" th:target="${item.spec.target != null ? item.spec.target.value : null}" th:rel="${item.spec.target != null and item.spec.target.value == '_blank' ? 'noopener noreferrer' : null}">Link</a></li></ul>
+    </section>
+    <section th:if="${footerPages != null and not #lists.isEmpty(footerPages.items)}" class="footer-column">
+      <h2 th:text="#{footer.pages}">Pages</h2>
+      <ul><li th:each="pageItem : ${footerPages.items}"><a th:href="@{${pageItem.status.permalink}}" th:text="${pageItem.spec.title}">Page</a></li></ul>
+    </section>
+    <section th:if="${footerStats != null}" class="footer-column footer-stats">
+      <h2 th:text="#{footer.statistics}">Statistics</h2>
+      <p><span th:text="#{stats.posts}">Posts</span> <strong th:text="${footerStats.post}">0</strong></p>
+      <p><span th:text="#{stats.comments}">Comments</span> <strong th:text="${footerStats.comment}">0</strong></p>
+      <p><span th:text="#{stats.tags}">Tags</span> <strong th:text="${allTags.total}">0</strong></p>
+    </section>
+  </div>
+  <div class="container footer-bottom">
+    <p th:if="${not #strings.isEmpty(theme.config.footer.copyright)}" th:text="${theme.config.footer.copyright}">Copyright</p>
+    <p th:if="${#strings.isEmpty(theme.config.footer.copyright)}" th:text="#{footer.copyright(${#dates.format(#dates.createNow(), 'yyyy')}, ${site.title})}">Copyright</p>
+    <a th:if="${theme.config.footer.show_powered_by != false}" th:href="@{https://halo.run}" target="_blank" rel="noopener noreferrer" th:text="#{footer.poweredBy}">Powered by Halo</a>
+    <a th:if="${not #strings.isEmpty(theme.config.footer.icp_number)}" class="beian-link" th:href="@{https://beian.miit.gov.cn/}" target="_blank" rel="noopener noreferrer">
+      <img th:if="${not #strings.isEmpty(theme.config.footer.icp_icon)}" th:src="${theme.config.footer.icp_icon}" alt="" width="20" height="20" loading="lazy" decoding="async" />
+      <img th:unless="${not #strings.isEmpty(theme.config.footer.icp_icon)}" th:src="@{/assets/images/icp-beian-icon.png?v={version}(version=${theme.spec.version})}" alt="" width="20" height="20" loading="lazy" decoding="async" /><span th:text="${theme.config.footer.icp_number}">ICP</span>
+    </a>
+    <a th:if="${not #strings.isEmpty(theme.config.footer.police_number)}" class="beian-link" th:with="policeCode=${theme.config.footer.police_number.replaceAll('[^0-9]','')}" th:href="|https://beian.mps.gov.cn/#/query/webSearch?code=${policeCode}|" target="_blank" rel="noopener noreferrer">
+      <img th:if="${not #strings.isEmpty(theme.config.footer.police_icon)}" th:src="${theme.config.footer.police_icon}" alt="" width="20" height="20" loading="lazy" decoding="async" />
+      <img th:unless="${not #strings.isEmpty(theme.config.footer.police_icon)}" th:src="@{/assets/images/mps-beian-icon.png?v={version}(version=${theme.spec.version})}" alt="" width="20" height="20" loading="lazy" decoding="async" /><span th:text="${theme.config.footer.police_number}">Police</span>
+    </a>
+  </div>
+  <div th:if="${not #strings.isEmpty(theme.config.footer.custom_html)}" class="container footer-custom" th:utext="${theme.config.footer.custom_html}"></div>
+</footer>

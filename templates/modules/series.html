@@ -1,0 +1,20 @@
+<section xmlns:th="https://www.thymeleaf.org" th:fragment="series (currentPost)" class="series-panel card" th:if="${theme.config.series.show_on_posts or currentPost == null}" th:with="isCategory=${(theme.config.series.source_type ?: 'category') == 'category'},sourceName=${isCategory ? theme.config.series.category : theme.config.series.tag},isMember=${currentPost == null or (not #strings.isEmpty(sourceName) and (isCategory ? #lists.contains(currentPost.spec.categories, sourceName) : #lists.contains(currentPost.spec.tags, sourceName)))},defaultSeriesTitle=#{series.directory}">
+  <th:block th:if="${isMember and not #strings.isEmpty(sourceName)}" th:with="seriesResult=${isCategory ? postFinder.list({page: 1, size: theme.config.series.limit ?: 100, categoryName: sourceName, sort: {'spec.publishTime,desc'}}) : postFinder.list({page: 1, size: theme.config.series.limit ?: 100, tagName: sourceName, sort: {'spec.publishTime,desc'}})},seriesResource=${isCategory ? categoryFinder.getByName(sourceName) : tagFinder.getByName(sourceName)}">
+    <div class="series-heading"><span class="eyebrow" th:text="#{series.current}">Series</span><h2 th:text="${seriesResource != null ? seriesResource.spec.displayName : defaultSeriesTitle}">Series</h2><p data-series-progress th:if="${currentPost != null}"></p></div>
+    <nav th:aria-label="#{accessibility.seriesNav}">
+      <ol class="series-list" data-series-list th:attr="data-current-post=${currentPost != null ? currentPost.metadata.name : null}">
+        <li th:each="item, itemStat : ${seriesResult.items}" th:attr="data-series-weight=${#annotations.getOrDefault(item, 'series_weight', '0')},data-series-title=${item.spec.title},data-series-published=${item.spec.publishTime != null ? item.spec.publishTime.toEpochMilli() : 0},data-post-id=${item.metadata.name},data-permalink=${item.status.permalink},data-title=${item.spec.title}">
+          <a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}" th:classappend="${currentPost != null and currentPost.metadata.name == item.metadata.name} ? ' is-active'" th:aria-current="${currentPost != null and currentPost.metadata.name == item.metadata.name} ? 'page' : null">Story</a>
+          <time th:datetime="${item.spec.publishTime}" th:text="${#temporals.format(item.spec.publishTime, 'yyyy-MM-dd')}">Date</time>
+          <span th:if="${currentPost != null and currentPost.metadata.name == item.metadata.name}" class="series-navigation-data" th:attr="data-previous-url=${itemStat.index > 0 ? seriesResult.items[itemStat.index - 1].status.permalink : null},data-previous-title=${itemStat.index > 0 ? seriesResult.items[itemStat.index - 1].spec.title : null},data-next-url=${itemStat.index < itemStat.size - 1 ? seriesResult.items[itemStat.index + 1].status.permalink : null},data-next-title=${itemStat.index < itemStat.size - 1 ? seriesResult.items[itemStat.index + 1].spec.title : null}"></span>
+        </li>
+      </ol>
+    </nav>
+    <div class="series-navigation" th:if="${currentPost != null}">
+      <a data-series-previous hidden><small th:text="#{series.previous}">Previous</small><span></span></a>
+      <a data-series-next hidden><small th:text="#{series.next}">Next</small><span></span></a>
+    </div>
+    <th:block th:if="${#lists.isEmpty(seriesResult.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=#{empty.noSeries}, description=null)}" /></th:block>
+  </th:block>
+  <th:block th:if="${isMember and #strings.isEmpty(sourceName)}"><th:block th:replace="~{modules/empty-state :: empty(title=#{empty.noSeries}, description=null)}" /></th:block>
+</section>

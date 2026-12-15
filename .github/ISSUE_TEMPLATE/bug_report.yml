@@ -1,0 +1,86 @@
+name: Bug report / 缺陷反馈
+description: Report a reproducible theme defect / 报告可复现的主题缺陷
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **English:** Thank you for reporting a defect. Provide sanitized, reproducible details. Static fixture tests are not a substitute for identifying the actual Halo environment.
+        **中文：** 感谢反馈缺陷。请提供脱敏且可复现的信息；静态 fixture 测试不能代替说明真实 Halo 环境。
+
+        Do not include passwords, tokens, cookies, private keys, personal data, or unpublished vulnerability details. / 不要包含密码、令牌、Cookie、私钥、个人数据或未公开漏洞细节。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting / 提交前确认
+      options:
+        - label: I searched existing issues and read the README. / 我已搜索已有 Issue 并阅读 README。
+          required: true
+        - label: This report contains no credentials or sensitive vulnerability details. / 本报告不含凭据或敏感漏洞细节。
+          required: true
+  - type: input
+    id: theme-version
+    attributes:
+      label: Theme version / 主题版本
+      description: Use spec.version from theme.yaml, for example 1.0.0. / 填写 theme.yaml 中的 spec.version，例如 1.0.0。
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: halo-version
+    attributes:
+      label: Halo version / Halo 版本
+      description: This theme declares Halo >=2.26.0. State the exact tested version. / 主题要求 Halo >=2.26.0，请填写实际测试版本。
+      placeholder: 2.26.x
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system / 浏览器与操作系统
+      placeholder: Chromium 131 / Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Relevant plugins and settings / 相关插件与设置
+      description: List Search Widget, comment, or other relevant plugins. Redact all private values. / 列出搜索、评论等相关插件，并脱敏所有私密配置。
+      placeholder: Plugin name and version / 插件名称与版本；custom template / 自定义模板；relevant setting group / 相关设置分组
+    validations:
+      required: false
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Include the content type and selected custom template where relevant. / 如相关，请包含内容类型和所选自定义模板。
+      placeholder: |
+        1. Install/activate… / 安装并启用……
+        2. Configure… / 配置……
+        3. Open… / 打开……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 预期行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / 实际行为
+      description: Include visible errors and accessibility/localization impact. / 包含可见错误以及可访问性/本地化影响。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, or static reproduction / 日志、截图或静态复现
+      description: Sanitize all evidence. State explicitly whether this is a live Halo result or only a static fixture result. / 所有材料必须脱敏，并明确是真实 Halo 结果还是仅为静态 fixture 结果。
+      render: text
+    validations:
+      required: false

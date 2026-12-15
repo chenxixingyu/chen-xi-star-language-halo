@@ -1,0 +1,13 @@
+dist/
+build/
+node_modules/
+.playwright/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log

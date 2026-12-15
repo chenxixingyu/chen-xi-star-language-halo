@@ -1,0 +1,54 @@
+<header xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" th:fragment="header" class="site-header" th:classappend="${theme.config.header.sticky} ? ' is-sticky'" th:with="primaryMenu=${not #strings.isEmpty(theme.config.header.menu_name) ? menuFinder.getByName(theme.config.header.menu_name) : menuFinder.getPrimary()},menuItems=${primaryMenu != null ? primaryMenu.menuItems : {}}">
+  <div class="container header-inner">
+    <a class="brand" th:href="@{/}" th:aria-label="${site.title}">
+      <img th:if="${not #strings.isEmpty(theme.config.basic.dark_logo)}" class="brand-logo dark-logo" th:src="${theme.config.basic.dark_logo}" th:alt="${site.title}" width="44" height="44" decoding="async" />
+      <img class="brand-logo" th:classappend="${not #strings.isEmpty(theme.config.basic.dark_logo)} ? ' light-logo'" th:if="${not #strings.isEmpty(theme.config.basic.logo ?: site.logo)}" th:src="${theme.config.basic.logo ?: site.logo}" th:alt="${site.title}" width="44" height="44" decoding="async" />
+      <span class="brand-name" th:text="${site.title}">宸熙星语</span>
+    </a>
+    <nav class="desktop-nav" th:aria-label="#{accessibility.primaryNav}">
+      <a th:if="${primaryMenu == null or #lists.isEmpty(menuItems)}" class="nav-home" th:href="@{/}" data-menu-link="/" th:text="#{nav.home}">Home</a>
+      <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${menuItems}, mobile=false, depth=0)}" />
+    </nav>
+    <div class="header-actions">
+      <button th:if="${theme.config.header.show_search and theme.config.search.enabled}" class="icon-button" type="button" data-search-open aria-controls="search-dialog" aria-haspopup="dialog" th:aria-label="#{nav.search}" th:title="#{nav.search}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      </button>
+      <details th:if="${theme.config.colors.allow_switch}" class="theme-menu">
+        <summary class="icon-button" th:aria-label="#{accessibility.changeTheme}" th:title="#{accessibility.changeTheme}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8 8 0 0 1 8.8 4 8 8 0 1 0 20 15.2Z" /></svg>
+        </summary>
+        <div class="dropdown-menu theme-options" role="group" th:aria-label="#{accessibility.changeTheme}">
+          <button type="button" data-theme-choice="system" th:text="#{theme.system}">System</button>
+          <button type="button" data-theme-choice="light" th:text="#{theme.light}">Light</button>
+          <button type="button" data-theme-choice="dark" th:text="#{theme.dark}">Dark</button>
+        </div>
+      </details>
+      <div th:if="${theme.config.header.show_user}" class="user-area">
+        <a sec:authorize="isAnonymous()" class="button button-small login-button" data-login-link th:href="@{/login}" th:text="#{nav.login}">Log in</a>
+        <details sec:authorize="isAuthenticated()" class="user-menu" data-user-menu>
+          <summary class="icon-button" th:aria-label="#{accessibility.openUserMenu}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+          </summary>
+          <div class="dropdown-menu">
+            <a th:href="@{/uc}" th:text="#{nav.account}">Account</a>
+            <a sec:authorize="hasRole('super-role')" th:href="@{/console}" th:text="#{nav.console}">Console</a>
+            <a th:href="@{/logout}" th:text="#{nav.logout}">Log out</a>
+          </div>
+        </details>
+      </div>
+      <button class="icon-button mobile-menu-toggle" type="button" data-mobile-menu-open aria-controls="mobile-menu" aria-expanded="false" th:aria-label="#{accessibility.openMenu}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-drawer" data-mobile-menu hidden>
+    <div class="mobile-drawer-backdrop" data-mobile-menu-close aria-hidden="true"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" th:aria-label="#{accessibility.mobileNav}">
+      <div class="mobile-drawer-heading"><strong th:text="${site.title}">Site</strong><button class="icon-button" type="button" data-mobile-menu-close th:aria-label="#{accessibility.closeMenu}">×</button></div>
+      <nav th:aria-label="#{accessibility.mobileNav}">
+        <a th:if="${primaryMenu == null or #lists.isEmpty(menuItems)}" th:href="@{/}" data-menu-link="/" th:text="#{nav.home}">Home</a>
+        <th:block th:replace="~{modules/menu-tree :: tree(menuItems=${menuItems}, mobile=true, depth=0)}" />
+      </nav>
+    </div>
+  </div>
+</header>

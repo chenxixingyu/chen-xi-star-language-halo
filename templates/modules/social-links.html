@@ -1,0 +1,8 @@
+<nav xmlns:th="https://www.thymeleaf.org" th:fragment="social" class="social-links" th:aria-label="#{accessibility.socialNav}">
+  <a th:if="${theme.config.social.show_rss}" th:href="@{${theme.config.social.rss_url ?: '/rss.xml'}}" th:aria-label="#{rss.title}" th:title="#{rss.title}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 10a9 9 0 0 1 9 9M5 4a15 15 0 0 1 15 15" /></svg><span class="sr-only" th:text="#{rss.title}">RSS</span>
+  </a>
+  <a th:each="social : ${theme.config.social.links}" th:if="${not #strings.isEmpty(social.url)}" th:href="${social.url}" target="_blank" rel="noopener noreferrer" th:aria-label="#{social.external(${social.name})}">
+    <span aria-hidden="true" th:text="${#strings.isEmpty(social.icon) ? #strings.substring(social.name,0,1) : social.icon}">S</span><span class="sr-only" th:text="${social.name}">Social</span>
+  </a>
+</nav>

@@ -1,0 +1,23 @@
+<aside xmlns:th="https://www.thymeleaf.org" th:fragment="sidebar (tree, docs, currentPost, currentCategory)" class="docs-sidebar card">
+  <div class="docs-sidebar-heading">
+    <strong th:text="#{nav.docs}">Documentation</strong>
+    <button th:if="${theme.config.search.enabled and theme.config.search.docs_enhanced and pluginFinder.available('PluginSearchWidget')}" type="button" class="text-button" data-search-open aria-controls="search-dialog" aria-haspopup="dialog" th:text="#{nav.search}">Search</button>
+  </div>
+  <nav th:aria-label="#{accessibility.docsNav}">
+    <th:block th:replace="~{modules/docs-sidebar :: docTree(nodes=${tree}, docs=${docs}, currentPost=${currentPost}, currentCategory=${currentCategory})}" />
+  </nav>
+</aside>
+<ul xmlns:th="https://www.thymeleaf.org" th:fragment="docTree (nodes, docs, currentPost, currentCategory)" class="docs-tree">
+  <li th:each="node : ${nodes}" class="docs-category" th:attr="data-doc-weight=${#annotations.getOrDefault(node, 'doc_weight', '0')},data-doc-title=${node.spec.displayName}">
+    <div class="docs-category-row">
+      <a th:href="@{${node.status.permalink}}" th:text="${node.spec.displayName}" th:classappend="${currentCategory != null and currentCategory == node.metadata.name} ? ' is-active'" th:aria-current="${currentCategory != null and currentCategory == node.metadata.name} ? 'page' : null">Category</a>
+      <button th:if="${theme.config.docs.collapsible and (not #lists.isEmpty(node.children) or (docs != null and not #lists.isEmpty(docs.?[spec.categories != null and spec.categories.contains(#node.metadata.name)])))}" type="button" class="submenu-toggle" data-doc-toggle aria-expanded="true" th:aria-label="#{docs.collapse}" th:attr="data-collapse-label=#{docs.collapse},data-expand-label=#{docs.expand}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg></button>
+    </div>
+    <ul class="docs-post-list">
+      <li th:each="doc : ${docs}" th:if="${#lists.contains(doc.spec.categories, node.metadata.name)}" th:attr="data-doc-weight=${#annotations.getOrDefault(doc, 'doc_weight', '0')},data-doc-title=${doc.spec.title},data-doc-published=${doc.spec.publishTime}">
+        <a th:href="@{${doc.status.permalink}}" th:text="${doc.spec.title}" th:classappend="${currentPost != null and currentPost == doc.metadata.name} ? ' is-active'" th:aria-current="${currentPost != null and currentPost == doc.metadata.name} ? 'page' : null">Document</a>
+      </li>
+    </ul>
+    <th:block th:if="${not #lists.isEmpty(node.children)}"><th:block th:replace="~{modules/docs-sidebar :: docTree(nodes=${node.children}, docs=${docs}, currentPost=${currentPost}, currentCategory=${currentCategory})}" /></th:block>
+  </li>
+</ul>

@@ -1,0 +1,9 @@
+<nav xmlns:th="https://www.thymeleaf.org" th:fragment="navigation (docs, currentPost)" class="docs-navigation" th:if="${docs != null and not #lists.isEmpty(docs.items)}" th:aria-label="#{accessibility.docsNav}">
+  <ol class="docs-order-source" data-docs-order th:attr="data-current-post=${currentPost}" hidden>
+    <li th:each="item : ${docs.items}" th:attr="data-doc-weight=${#annotations.getOrDefault(item, 'doc_weight', '0')},data-doc-title=${item.spec.title},data-post-id=${item.metadata.name},data-permalink=${item.status.permalink},data-title=${item.spec.title}"></li>
+  </ol>
+  <div class="post-navigation">
+    <a data-doc-previous><small th:text="#{docs.previous}">Previous document</small><span></span></a>
+    <a data-doc-next><small th:text="#{docs.next}">Next document</small><span></span></a>
+  </div>
+</nav>

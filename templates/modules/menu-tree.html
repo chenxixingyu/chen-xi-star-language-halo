@@ -1,0 +1,18 @@
+<ul xmlns:th="https://www.thymeleaf.org" th:fragment="tree (menuItems, mobile, depth)" th:class="${mobile} ? 'mobile-nav-list' : (${depth == 0} ? 'nav-list' : 'submenu')" th:attr="data-depth=${depth}">
+  <li th:each="item, itemStat : ${menuItems}" th:classappend="${not #lists.isEmpty(item.children)} ? 'has-children'">
+    <div class="menu-item-row">
+      <a th:href="@{${item.status.href}}" th:text="${item.status.displayName}" th:target="${item.spec.target != null ? item.spec.target.value : null}" th:rel="${item.spec.target != null and item.spec.target.value == '_blank' ? 'noopener noreferrer' : null}" th:attr="data-menu-link=${item.status.href}">Menu item</a>
+      <button th:if="${not #lists.isEmpty(item.children)}" class="submenu-toggle" type="button" data-submenu-toggle aria-expanded="false" th:aria-controls="|submenu-${mobile ? 'mobile' : 'desktop'}-${depth}-${itemStat.index}-${item.metadata.name}|" th:aria-label="${item.status.displayName}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+      </button>
+    </div>
+    <ul th:if="${not #lists.isEmpty(item.children)}" th:id="|submenu-${mobile ? 'mobile' : 'desktop'}-${depth}-${itemStat.index}-${item.metadata.name}|" class="submenu" hidden>
+      <li th:each="child, childStat : ${item.children}">
+        <div class="menu-item-row">
+          <a th:href="@{${child.status.href}}" th:text="${child.status.displayName}" th:target="${child.spec.target != null ? child.spec.target.value : null}" th:rel="${child.spec.target != null and child.spec.target.value == '_blank' ? 'noopener noreferrer' : null}" th:attr="data-menu-link=${child.status.href}">Submenu item</a>
+        </div>
+        <th:block th:if="${not #lists.isEmpty(child.children)}"><th:block th:replace="~{modules/menu-tree :: tree(menuItems=${child.children}, mobile=${mobile}, depth=${depth + 1})}"></th:block></th:block>
+      </li>
+    </ul>
+  </li>
+</ul>

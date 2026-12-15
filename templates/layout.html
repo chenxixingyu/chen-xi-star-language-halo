@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="https://www.thymeleaf.org"
+  xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+  th:lang="${#locale.toLanguageTag}"
+  th:fragment="html (head, content)"
+  th:attr="data-default-theme=${theme.config.colors.scheme ?: 'system'},data-search-available=${pluginFinder.available('PluginSearchWidget')},data-layout=${theme.config.basic.layout ?: 'standard'}"
+  th:style="|--cx-primary:${theme.config.colors.primary ?: '#8b7cf6'};--cx-accent:${theme.config.colors.accent ?: '#45c8c0'};--cx-font-size:${theme.config.typography.font_size ?: 17}px;--cx-line-height:${theme.config.typography.line_height ?: 1.85};--cx-radius:${theme.config.typography.card_radius ?: 18}px;--cx-content-width:${theme.config.basic.content_width ?: 1200}px|"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title th:if="${head == null}" th:text="${site.title}">ChenXiStarLanguage</title>
+    <script th:inline="javascript">
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var saved = localStorage.getItem("cxsl-theme");
+          var preference = saved || root.dataset.defaultTheme || "system";
+          var dark = preference === "dark" || (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          root.dataset.theme = dark ? "dark" : "light";
+          root.dataset.themePreference = preference;
+          var reading = JSON.parse(localStorage.getItem("cxsl-reading") || "{}");
+          if (reading.fontSize) root.style.setProperty("--cx-reader-font-size", reading.fontSize + "px");
+          if (reading.width) root.dataset.readingWidth = reading.width;
+          if (reading.focus) root.dataset.focus = "true";
+        } catch (_) {
+          var fallback = root.dataset.defaultTheme || "system";
+          root.dataset.theme = fallback === "dark" || (fallback === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+          root.dataset.themePreference = fallback;
+        }
+      })();
+    </script>
+    <link rel="stylesheet" th:href="@{/assets/css/theme.css?v={version}(version=${theme.spec.version})}" />
+    <th:block th:if="${head != null}"><th:block th:replace="${head}" /></th:block>
+    <style th:if="${not #strings.isEmpty(theme.config.advanced.custom_css)}" th:utext="${theme.config.advanced.custom_css}"></style>
+  </head>
+  <body th:class="|site-body layout-${theme.config.basic.layout ?: 'standard'} template-${ _templateId ?: 'plugin' }|" th:attr="data-card-shadow=${theme.config.typography.card_shadow},data-card-border=${theme.config.typography.card_border}">
+    <a class="skip-link" href="#main-content" th:text="#{accessibility.skip}">Skip to content</a>
+    <div class="reading-progress" th:if="${theme.config.reading.progress}" aria-hidden="true"><span data-reading-progress></span></div>
+    <th:block th:replace="~{modules/announcement :: announcement}" />
+    <th:block th:replace="~{modules/header :: header}" />
+    <main id="main-content" class="site-main" tabindex="-1">
+      <th:block th:replace="${content}" />
+    </main>
+    <th:block th:replace="~{modules/footer :: footer}" />
+    <button th:if="${theme.config.basic.show_back_to_top}" class="back-to-top icon-button" type="button" data-back-to-top hidden th:aria-label="#{nav.backToTop}" th:title="#{nav.backToTop}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6M12 8v11" /></svg>
+    </button>
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+    <dialog id="search-dialog" class="search-dialog" data-search-dialog th:aria-label="#{search.title}">
+      <div class="dialog-heading">
+        <h2 th:text="#{search.title}">Search</h2>
+        <button class="icon-button" type="button" data-close-dialog th:aria-label="#{accessibility.closeDialog}">×</button>
+      </div>
+      <div data-search-state="unavailable" role="status">
+        <strong th:text="#{search.unavailable}">Search unavailable</strong>
+        <p th:text="#{search.fallback}">Search Widget is unavailable.</p>
+        <div class="button-row">
+          <a class="button button-primary" th:href="@{${site.routes.categoriesUri}}" th:text="#{search.browseCategories}">Categories</a>
+          <a class="button button-secondary" th:href="@{${site.routes.tagsUri}}" th:text="#{search.browseTags}">Tags</a>
+        </div>
+      </div>
+      <div class="sr-only" data-search-state="loading" th:text="#{search.loading}">Loading</div>
+      <div class="sr-only" data-search-state="error" th:text="#{search.error}">Error</div>
+      <div class="sr-only" data-search-state="empty" th:text="#{search.noResults}">No results</div>
+    </dialog>
+    <dialog class="lightbox" data-lightbox th:aria-label="#{post.image}">
+      <button class="icon-button lightbox-close" type="button" data-close-lightbox th:aria-label="#{accessibility.closeLightbox}">×</button>
+      <button class="icon-button lightbox-previous" type="button" data-lightbox-previous th:aria-label="#{accessibility.previousImage}">‹</button>
+      <figure><img data-lightbox-image alt="" width="1200" height="800" /><figcaption data-lightbox-caption></figcaption></figure>
+      <button class="icon-button lightbox-next" type="button" data-lightbox-next th:aria-label="#{accessibility.nextImage}">›</button>
+      <p class="lightbox-count" data-lightbox-count aria-live="polite"></p>
+    </dialog>
+    <script th:inline="javascript">
+      window.CXSL_MESSAGES = {
+        copied: /*[[#{post.copied}]]*/ "Copied",
+        copyFailed: /*[[#{post.copyFailed}]]*/ "Copy failed",
+        linkCopied: /*[[#{post.linkCopied}]]*/ "Link copied",
+        shareUnavailable: /*[[#{js.shareUnavailable}]]*/ "Sharing unavailable",
+        themeChanged: /*[[#{js.themeChanged}]]*/ "Theme changed",
+        preferencesSaved: /*[[#{js.preferencesSaved}]]*/ "Saved",
+        preferencesReset: /*[[#{js.preferencesReset}]]*/ "Reset",
+        imageOf: /*[[#{post.imageOf}]]*/ "Image {0} of {1}",
+        noCode: /*[[#{js.noCode}]]*/ "No code",
+        copyCode: /*[[#{post.copyCode}]]*/ "Copy code",
+        anchor: /*[[#{post.anchor}]]*/ "Copy section link",
+        openImage: /*[[#{post.openImage}]]*/ "View image",
+        focusMode: /*[[#{post.focusMode}]]*/ "Focus mode",
+        exitFocusMode: /*[[#{post.exitFocusMode}]]*/ "Exit focus mode",
+        seriesProgress: /*[[#{series.progress}]]*/ "Series progress",
+        filterStatus: /*[[#{portfolio.filterStatus}]]*/ "Showing {0} projects",
+        dismissed: /*[[#{js.dismissed}]]*/ "Dismissed",
+        scrollProgress: /*[[#{js.scrollProgress}]]*/ "Reading progress {0}%",
+        menuOpen: /*[[#{js.menuOpen}]]*/ "Menu opened",
+        menuClosed: /*[[#{js.menuClosed}]]*/ "Menu closed",
+        themeSystem: /*[[#{theme.system}]]*/ "System",
+        themeLight: /*[[#{theme.light}]]*/ "Light",
+        themeDark: /*[[#{theme.dark}]]*/ "Dark"
+      };
+      window.CXSL_OPTIONS = {
+        lightbox: /*[[${theme.config.reading.lightbox}]]*/ true,
+        headingAnchors: /*[[${theme.config.reading.heading_anchors}]]*/ true,
+        codeCopy: /*[[${theme.config.reading.code_copy}]]*/ true,
+        collapsibleDocs: /*[[${theme.config.docs.collapsible}]]*/ true
+      };
+    </script>
+    <script defer th:src="@{/assets/js/theme.js?v={version}(version=${theme.spec.version})}"></script>
+    <halo:footer />
+  </body>
+</html>

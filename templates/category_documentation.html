@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head">
+    <title th:text="|${category.spec.displayName} - ${site.title}|">Documentation category</title>
+    <th:block th:replace="~{modules/seo :: metadata(title=${category.spec.displayName}, description=${category.spec.description}, permalink=${category.status.permalink}, image=${category.spec.cover}, type='page', published=null, modified=null)}" />
+  </head>
+  <th:block th:fragment="content" th:with="docsRoot=${theme.config.docs.root},documentationPosts=${not #strings.isEmpty(docsRoot) ? postFinder.list({page: 1, size: theme.config.docs.limit ?: 200, categoryName: docsRoot, sort: {'spec.publishTime,desc'}}) : null},docsTree=${not #strings.isEmpty(docsRoot) ? categoryFinder.listAsTree(docsRoot) : null}">
+    <section class="page-hero compact-hero"><div class="container"><nav class="breadcrumb" th:aria-label="#{accessibility.breadcrumb}"><a th:href="@{${site.routes.categoriesUri}}" th:text="#{nav.categories}">Categories</a><span aria-hidden="true">/</span><span th:text="${category.spec.displayName}">Category</span></nav><span class="eyebrow" th:text="#{nav.docs}">Documentation</span><h1 th:text="${category.spec.displayName}">Category</h1><p th:text="${category.spec.description}">Description</p><span class="badge" th:text="#{categories.count(${category.postCount})}">0</span></div></section>
+    <div class="container docs-page-layout" th:if="${documentationPosts != null}">
+      <th:block th:replace="~{modules/docs-sidebar :: sidebar(tree=${docsTree}, docs=${documentationPosts.items}, currentPost=null, currentCategory=${category.metadata.name})}" />
+      <section class="docs-page-main docs-category-content">
+        <div class="section-heading"><div><span class="eyebrow" th:text="#{docs.root}">Documentation</span><h2 th:text="#{docs.recent}">Recently updated</h2></div></div>
+        <div class="document-list" th:if="${not #lists.isEmpty(posts.items)}" data-docs-recent>
+          <article class="document-row card" th:each="item : ${posts.items}" th:attr="data-doc-modified=${item.status.lastModifyTime != null ? item.status.lastModifyTime.toEpochMilli() : 0}"><div><h3><a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">Document</a></h3><p th:text="${item.status.excerpt}">Excerpt</p></div><time th:datetime="${item.status.lastModifyTime ?: item.spec.publishTime}" th:text="${#temporals.format(item.status.lastModifyTime ?: item.spec.publishTime, 'yyyy-MM-dd')}">Date</time></article>
+        </div>
+        <th:block th:if="${#lists.isEmpty(posts.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+        <th:block th:replace="~{modules/pagination :: pagination(page=${posts})}" />
+      </section>
+    </div>
+    <section class="container section" th:if="${documentationPosts == null}">
+      <th:block th:replace="~{modules/empty-state :: empty(title=#{home.docs}, description=#{empty.noDocs})}" />
+      <div class="post-grid cards-list" th:if="${not #lists.isEmpty(posts.items)}"><th:block th:each="item : ${posts.items}"><th:block th:replace="~{modules/post-card :: card(item=${item}, style='list')}" /></th:block></div>
+      <th:block th:replace="~{modules/pagination :: pagination(page=${posts})}" />
+    </section>
+  </th:block>
+</html>

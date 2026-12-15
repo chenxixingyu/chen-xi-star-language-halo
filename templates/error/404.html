@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|#{error.404.title} - ${site.title}|">404</title><meta name="robots" content="noindex" /></head>
+  <th:block th:fragment="content"><section class="error-page container"><span class="error-code">404</span><h1 th:text="#{error.404.title}">Not found</h1><p th:text="#{error.404.description}">Not found</p><a class="button button-primary" th:href="@{/}" th:text="#{error.backHome}">Home</a></section></th:block>
+</html>

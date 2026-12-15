@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|${author.spec.displayName} - ${site.title}|">Author</title><th:block th:replace="~{modules/seo :: metadata(title=${author.spec.displayName}, description=${author.spec.bio}, permalink=${author.status.permalink}, image=${author.spec.avatar}, type='page', published=null, modified=null)}" /></head>
+  <th:block th:fragment="content" th:with="noBio=#{author.noBio}">
+    <section class="page-hero author-hero"><div class="container author-profile">
+      <img th:if="${not #strings.isEmpty(author.spec.avatar)}" th:src="${author.spec.avatar}" th:alt="#{author.avatar(${author.spec.displayName})}" width="120" height="120" decoding="async" />
+      <span th:if="${#strings.isEmpty(author.spec.avatar)}" class="avatar-fallback avatar-large" aria-hidden="true" th:text="${#strings.substring(author.spec.displayName,0,1)}">A</span>
+      <div><span class="eyebrow" th:text="#{post.by}">Author</span><h1 th:text="${author.spec.displayName}">Author</h1><p th:text="${#strings.isEmpty(author.spec.bio) ? noBio : author.spec.bio}">Bio</p></div>
+    </div></section>
+    <section class="container section"><h2 class="section-title" th:text="#{author.articles}">Stories</h2>
+      <div class="post-grid cards-list" th:if="${not #lists.isEmpty(posts.items)}"><th:block th:each="item : ${posts.items}"><th:block th:replace="~{modules/post-card :: card(item=${item}, style='list')}" /></th:block></div>
+      <th:block th:if="${#lists.isEmpty(posts.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+      <th:block th:replace="~{modules/pagination :: pagination(page=${posts})}" />
+    </section>
+  </th:block>
+</html>

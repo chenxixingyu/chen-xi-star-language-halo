@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|${singlePage.spec.title} - ${site.title}|">About</title><th:block th:replace="~{modules/seo :: metadata(title=${singlePage.spec.title}, description=${singlePage.status.excerpt}, permalink=${singlePage.status.permalink}, image=${singlePage.spec.cover}, type='page', published=${singlePage.spec.publishTime}, modified=${singlePage.status.lastModifyTime})}" /></head>
+  <th:block th:fragment="content">
+    <article class="about-page" th:classappend="${#annotations.getOrDefault(singlePage, 'wide_layout', 'false') == 'true'} ? ' article-wide'">
+      <header class="page-hero about-hero"><div class="container about-hero-grid"><div><span class="eyebrow" th:text="#{nav.about}">About</span><h1 th:text="${singlePage.spec.title}">About</h1><p th:if="${not #strings.isEmpty(singlePage.status.excerpt)}" th:text="${singlePage.status.excerpt}">Excerpt</p><th:block th:replace="~{modules/social-links :: social}" /></div><img th:src="@{/assets/images/original-mascot-desktop.webp?v={version}(version=${theme.spec.version})}" th:alt="${site.title}" width="800" height="450" decoding="async" /></div></header>
+      <div class="container about-content-layout">
+        <img th:if="${#annotations.getOrDefault(singlePage, 'hide_cover', 'false') != 'true' and not #strings.isEmpty(singlePage.spec.cover)}" class="article-cover" th:src="${singlePage.spec.cover}" th:srcset="|${thumbnail.gen(singlePage.spec.cover, 'm')} 800w, ${thumbnail.gen(singlePage.spec.cover, 'l')} 1200w|" sizes="(max-width: 1000px) 100vw, 1000px" th:alt="#{post.cover(${singlePage.spec.title})}" width="1200" height="675" decoding="async" />
+        <div class="prose" data-article-content th:utext="${singlePage.content.content}"></div>
+        <section th:if="${haloCommentEnabled}" class="comments-section" aria-labelledby="about-comments-title"><h2 id="about-comments-title" th:text="#{post.commentsTitle}">Comments</h2><p th:text="#{post.commentsDescription}">Description</p><halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=${singlePage.metadata.name}" /></section>
+      </div>
+    </article>
+  </th:block>
+</html>

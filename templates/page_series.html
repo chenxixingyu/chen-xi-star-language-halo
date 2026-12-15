@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|${singlePage.spec.title} - ${site.title}|">Series</title><th:block th:replace="~{modules/seo :: metadata(title=${singlePage.spec.title}, description=${singlePage.status.excerpt}, permalink=${singlePage.status.permalink}, image=${singlePage.spec.cover}, type='page', published=${singlePage.spec.publishTime}, modified=${singlePage.status.lastModifyTime})}" /></head>
+  <th:block th:fragment="content">
+    <section class="page-hero compact-hero"><div class="container"><span class="eyebrow" th:text="#{nav.series}">Series</span><h1 th:text="${singlePage.spec.title}">Series</h1><p th:if="${not #strings.isEmpty(singlePage.status.excerpt)}" th:text="${singlePage.status.excerpt}">Description</p></div></section>
+    <div class="container page-intro prose" th:if="${not #strings.isEmpty(singlePage.content.content)}" th:utext="${singlePage.content.content}"></div>
+    <div class="container section series-page"><th:block th:replace="~{modules/series :: series(currentPost=null)}" /></div>
+  </th:block>
+</html>

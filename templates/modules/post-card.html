@@ -1,0 +1,26 @@
+<article xmlns:th="https://www.thymeleaf.org" th:fragment="card (item, style)" class="post-card card" th:classappend="|post-card-${style ?: 'grid'}|" th:attr="data-post-id=${item.metadata.name}">
+  <a th:if="${theme.config.cards.show_cover and not #strings.isEmpty(item.spec.cover) and style != 'compact'}" class="post-card-cover" th:href="@{${item.status.permalink}}" tabindex="-1" aria-hidden="true">
+    <img th:src="${item.spec.cover}" th:srcset="|${thumbnail.gen(item.spec.cover, 's')} 400w, ${thumbnail.gen(item.spec.cover, 'm')} 800w, ${thumbnail.gen(item.spec.cover, 'l')} 1200w|" sizes="(max-width: 768px) 100vw, 400px" th:alt="#{post.cover(${item.spec.title})}" width="800" height="450" loading="lazy" decoding="async" />
+  </a>
+  <div class="post-card-body">
+    <div class="post-card-eyebrow">
+      <span th:if="${item.spec.pinned}" class="badge" th:text="#{post.pinned}">Pinned</span>
+      <a th:if="${not #lists.isEmpty(item.categories)}" th:href="@{${item.categories[0].status.permalink}}" th:text="${item.categories[0].spec.displayName}">Category</a>
+      <time th:if="${item.spec.publishTime != null}" th:datetime="${item.spec.publishTime}" th:text="${#temporals.format(item.spec.publishTime, 'yyyy-MM-dd')}">Date</time>
+    </div>
+    <h2 class="post-card-title"><a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">Post title</a></h2>
+    <p th:if="${theme.config.cards.show_excerpt and style != 'compact' and not #strings.isEmpty(item.status.excerpt)}" class="post-card-excerpt" th:text="${item.status.excerpt}">Excerpt</p>
+    <div class="post-card-tags" th:if="${style != 'compact'}"><a th:each="cardTag : ${item.tags}" th:href="@{${cardTag.status.permalink}}" th:text="|#${cardTag.spec.displayName}|">Tag</a></div>
+    <footer class="post-card-meta">
+      <a th:if="${theme.config.cards.show_author and item.owner != null}" class="post-card-author" th:href="@{${item.owner.permalink}}">
+        <img th:if="${not #strings.isEmpty(item.owner.avatar)}" th:src="${item.owner.avatar}" th:alt="#{author.avatar(${item.owner.displayName})}" width="32" height="32" loading="lazy" decoding="async" />
+        <span th:if="${#strings.isEmpty(item.owner.avatar)}" class="avatar-fallback" aria-hidden="true" th:text="${#strings.substring(item.owner.displayName,0,1)}">C</span>
+        <span th:text="${item.owner.displayName}">Author</span>
+      </a>
+      <span th:if="${theme.config.cards.show_stats}" class="post-card-numbers">
+        <span th:text="#{post.views(${item.stats.visit})}">Views</span>
+        <span th:text="#{post.comments(${item.stats.comment})}">Comments</span>
+      </span>
+    </footer>
+  </div>
+</article>

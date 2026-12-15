@@ -1,0 +1,79 @@
+name: Feature request / 功能建议
+description: Propose a focused theme improvement / 提出聚焦的主题改进建议
+title: "[Feature]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **English:** Describe the user problem before the implementation. Keep the proposal compatible with Halo's theme and plugin boundaries.
+        **中文：** 请先说明用户问题，再描述实现方案。建议应遵守 Halo 主题与插件的能力边界。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting / 提交前确认
+      options:
+        - label: I searched existing issues and reviewed current settings and templates. / 我已搜索已有 Issue，并查看当前设置与模板。
+          required: true
+        - label: This request contains no private data or credentials. / 本建议不含私密数据或凭据。
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area / 主要范围
+      options:
+        - Layout and visual design / 布局与视觉
+        - Accessibility / 可访问性
+        - Blog and taxonomy / 博客与分类体系
+        - Documentation / 文档
+        - Series / 专题
+        - Portfolio / 作品集
+        - Search or comments integration / 搜索或评论集成
+        - SEO / SEO
+        - Localization / 本地化
+        - Settings / 设置
+        - Packaging and validation / 打包与校验
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem / 用户问题
+      description: What cannot be accomplished clearly or efficiently today? / 当前什么需求无法清晰、高效地完成？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior / 建议行为
+      description: Include configuration, localization, responsive, and keyboard behavior where relevant. / 如相关，请说明配置、本地化、响应式和键盘行为。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / 已考虑的替代方案
+      description: Include existing Halo plugins or settings that could solve the problem. / 包括可能解决问题的现有 Halo 插件或设置。
+    validations:
+      required: false
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and risks / 兼容性与风险
+      description: Describe Halo >=2.26.0 compatibility, migration needs, optional plugins, privacy, and security impacts. / 说明 Halo >=2.26.0 兼容性、迁移需求、可选插件、隐私与安全影响。
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria / 验收标准
+      description: List observable outcomes and distinguish static/browser checks from Halo runtime checks. / 列出可观察结果，并区分静态/浏览器检查与 Halo 运行检查。
+      placeholder: |
+        - Given… / 当……
+        - When… / 执行……
+        - Then… / 应当……
+    validations:
+      required: true

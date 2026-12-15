@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|${singlePage.spec.title} - ${site.title}|">Page</title><th:block th:replace="~{modules/seo :: metadata(title=${singlePage.spec.title}, description=${singlePage.status.excerpt}, permalink=${singlePage.status.permalink}, image=${singlePage.spec.cover}, type='page', published=${singlePage.spec.publishTime}, modified=${singlePage.status.lastModifyTime})}" /></head>
+  <th:block th:fragment="content">
+    <article class="container article-page" th:classappend="${#annotations.getOrDefault(singlePage, 'wide_layout', 'false') == 'true'} ? ' article-wide'">
+      <header class="article-header"><span class="eyebrow" th:text="${site.title}">Site</span><h1 th:text="${singlePage.spec.title}">Page title</h1><p th:if="${not #strings.isEmpty(singlePage.status.excerpt)}" th:text="${singlePage.status.excerpt}">Excerpt</p></header>
+      <img th:if="${#annotations.getOrDefault(singlePage, 'hide_cover', 'false') != 'true' and not #strings.isEmpty(singlePage.spec.cover)}" class="article-cover" th:src="${singlePage.spec.cover}" th:srcset="|${thumbnail.gen(singlePage.spec.cover, 'm')} 800w, ${thumbnail.gen(singlePage.spec.cover, 'l')} 1200w, ${thumbnail.gen(singlePage.spec.cover, 'xl')} 1600w|" sizes="(max-width: 1200px) 100vw, 1200px" th:alt="#{post.cover(${singlePage.spec.title})}" width="1600" height="900" decoding="async" />
+      <div class="article-layout">
+        <div class="article-main"><div class="prose" data-article-content th:utext="${singlePage.content.content}"></div><section th:if="${haloCommentEnabled}" class="comments-section" aria-labelledby="page-comments-title"><h2 id="page-comments-title" th:text="#{post.commentsTitle}">Comments</h2><p th:text="#{post.commentsDescription}">Description</p><halo:comment group="content.halo.run" kind="SinglePage" th:attr="name=${singlePage.metadata.name}" /></section></div>
+        <aside th:if="${theme.config.post_sidebar.show_toc and #annotations.getOrDefault(singlePage, 'hide_toc', 'false') != 'true'}" class="article-sidebar" th:aria-label="#{accessibility.toc}"><nav class="toc card" data-toc-container><h2 th:text="#{post.toc}">On this page</h2><div data-toc><p class="toc-empty" th:text="#{post.tocEmpty}">No headings</p></div></nav></aside>
+      </div>
+    </article>
+  </th:block>
+</html>

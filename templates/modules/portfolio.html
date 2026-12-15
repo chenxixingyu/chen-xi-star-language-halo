@@ -1,0 +1,26 @@
+<section xmlns:th="https://www.thymeleaf.org" th:fragment="portfolio" class="container section home-section portfolio-section" data-home-module="portfolio" th:with="isCategory=${theme.config.portfolio.mode == 'category' and not #strings.isEmpty(theme.config.portfolio.category)},projectResult=${isCategory ? postFinder.list({page: 1, size: theme.config.portfolio.limit ?: 6, categoryName: theme.config.portfolio.category, sort: {'spec.publishTime,desc'}}) : null},projectCount=${isCategory ? projectResult.items.size() : (#lists.isEmpty(theme.config.portfolio.items) ? 0 : theme.config.portfolio.items.size())}" data-portfolio>
+  <div class="section-heading"><div><span class="eyebrow" th:text="#{nav.portfolio}">Portfolio</span><h2 th:text="#{home.portfolio}">Selected work</h2><p th:text="#{home.portfolioDescription}">Description</p></div></div>
+  <div class="portfolio-toolbar" th:if="${theme.config.portfolio.filterable and projectCount > 0}">
+    <div class="portfolio-filters" data-portfolio-filters role="group" th:aria-label="#{portfolio.filter}"><button type="button" class="filter-button is-active" data-portfolio-filter="all" aria-pressed="true" th:text="#{portfolio.all}">All</button></div>
+    <p class="filter-status" data-portfolio-filter-status role="status" aria-live="polite" th:text="#{portfolio.filterStatus(${projectCount})}">0</p>
+  </div>
+  <div class="portfolio-grid" th:if="${not isCategory and not #lists.isEmpty(theme.config.portfolio.items)}">
+    <article class="portfolio-card card" th:each="project : ${theme.config.portfolio.items}" data-project th:attr="data-tags=${project.tags}">
+      <a th:if="${not #strings.isEmpty(project.cover) and not #strings.isEmpty(project.url)}" class="portfolio-cover" th:href="${project.url}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img th:src="${project.cover}" alt="" width="800" height="450" loading="lazy" decoding="async" /></a>
+      <div th:if="${not #strings.isEmpty(project.cover) and #strings.isEmpty(project.url)}" class="portfolio-cover"><img th:src="${project.cover}" alt="" width="800" height="450" loading="lazy" decoding="async" /></div>
+      <div class="portfolio-body">
+        <h3><a th:if="${not #strings.isEmpty(project.url)}" th:href="${project.url}" target="_blank" rel="noopener noreferrer" th:text="${project.title}">Project</a><span th:if="${#strings.isEmpty(project.url)}" th:text="${project.title}">Project</span></h3>
+        <p th:text="${project.description}">Description</p>
+        <div class="portfolio-tags"><span th:each="projectTag : ${#strings.arraySplit(project.tags ?: '', ',')}" th:if="${not #strings.isEmpty(#strings.trim(projectTag))}" th:text="${#strings.trim(projectTag)}">Tag</span></div>
+        <a th:if="${not #strings.isEmpty(project.url)}" class="text-link" th:href="${project.url}" target="_blank" rel="noopener noreferrer" th:text="#{portfolio.visit}">Visit</a>
+      </div>
+    </article>
+  </div>
+  <div class="portfolio-grid" th:if="${isCategory and not #lists.isEmpty(projectResult.items)}">
+    <article class="portfolio-card card" th:each="project : ${projectResult.items}" data-project th:attr="data-tags=${#strings.listJoin(project.tags.![spec.displayName], ',')}">
+      <a th:if="${not #strings.isEmpty(project.spec.cover)}" class="portfolio-cover" th:href="@{${project.status.permalink}}" tabindex="-1" aria-hidden="true"><img th:src="${project.spec.cover}" th:srcset="|${thumbnail.gen(project.spec.cover, 's')} 400w, ${thumbnail.gen(project.spec.cover, 'm')} 800w|" sizes="(max-width: 768px) 100vw, 400px" alt="" width="800" height="450" loading="lazy" decoding="async" /></a>
+      <div class="portfolio-body"><h3><a th:href="@{${project.status.permalink}}" th:text="${project.spec.title}">Project</a></h3><p th:text="${project.status.excerpt}">Description</p><div class="portfolio-tags"><span th:each="projectTag : ${project.tags}" th:text="${projectTag.spec.displayName}">Tag</span></div><a class="text-link" th:href="@{${project.status.permalink}}" th:text="#{portfolio.visit}">Visit</a></div>
+    </article>
+  </div>
+  <th:block th:if="${projectCount == 0}"><th:block th:replace="~{modules/empty-state :: empty(title=#{empty.noProjects}, description=null)}" /></th:block>
+</section>

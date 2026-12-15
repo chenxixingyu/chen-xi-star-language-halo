@@ -1,0 +1,20 @@
+<section xmlns:th="https://www.thymeleaf.org" th:fragment="related (post)" class="related-posts section-block" th:if="${theme.config.post_sidebar.show_related}" th:with="hasCategory=${not #lists.isEmpty(post.spec.categories)},hasTag=${not #lists.isEmpty(post.spec.tags)}">
+  <th:block th:with="relatedResult=${hasCategory ? postFinder.list({page: 1, size: (theme.config.related.limit ?: 4) + 1, categoryName: post.spec.categories[0], sort: {'spec.publishTime,desc'}}) : (hasTag ? postFinder.list({page: 1, size: (theme.config.related.limit ?: 4) + 1, tagName: post.spec.tags[0], sort: {'spec.publishTime,desc'}}) : null)}">
+    <div th:if="${relatedResult != null and not #lists.isEmpty(relatedResult.items)}" th:with="relatedItems=${relatedResult.items.?[metadata.name != #post.metadata.name]}">
+      <div class="section-heading"><div><span class="eyebrow" th:text="#{home.readMore}">Read</span><h2 th:text="#{post.related}">Related</h2><p th:text="#{post.relatedDescription}">Related description</p></div></div>
+      <div class="post-grid cards-compact related-grid" data-related-grid th:attr="data-related-limit=${theme.config.related.limit ?: 4}">
+        <th:block th:each="item, relatedStat : ${relatedItems}" th:if="${relatedStat.count <= (theme.config.related.limit ?: 4)}">
+          <div th:with="tagScore=${(item.spec.tags == null ? {} : item.spec.tags).?[#post.spec.tags != null and #post.spec.tags.contains(#this)].size()},categoryScore=${(item.spec.categories == null ? {} : item.spec.categories).?[#post.spec.categories != null and #post.spec.categories.contains(#this)].size()},recencyScore=${item.spec.publishTime != null and post.spec.publishTime != null ? (item.spec.publishTime.toString().substring(0,7) == post.spec.publishTime.toString().substring(0,7) ? 3 : (item.spec.publishTime.toString().substring(0,4) == post.spec.publishTime.toString().substring(0,4) ? 1 : 0)) : 0}">
+            <div class="related-item" th:attr="data-relevance=${tagScore * 3 + categoryScore * 4 + recencyScore},data-published=${item.spec.publishTime != null ? item.spec.publishTime.toEpochMilli() : 0}">
+              <th:block th:replace="~{modules/post-card :: card(item=${item}, style='compact')}" />
+            </div>
+          </div>
+        </th:block>
+      </div>
+    </div>
+    <div th:if="${theme.config.related.random_fallback and (relatedResult == null or relatedResult.total <= 1)}" th:with="randomResult=${postFinder.random((theme.config.related.limit ?: 4) + 1)}">
+      <div class="section-heading"><div><span class="eyebrow" th:text="#{home.readMore}">Read</span><h2 th:text="#{home.random}">Random stories</h2><p th:text="#{home.randomDescription}">Description</p></div></div>
+      <div class="post-grid cards-compact"><th:block th:each="item, randomStat : ${randomResult.?[metadata.name != #post.metadata.name]}"><th:block th:if="${randomStat.count <= (theme.config.related.limit ?: 4)}"><th:block th:replace="~{modules/post-card :: card(item=${item}, style='compact')}" /></th:block></th:block></div>
+    </div>
+  </th:block>
+</section>

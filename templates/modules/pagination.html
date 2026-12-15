@@ -1,0 +1,9 @@
+<nav xmlns:th="https://www.thymeleaf.org" th:fragment="pagination (page)" class="pagination" th:if="${page != null and (page.hasPrevious() or page.hasNext())}" th:aria-label="#{accessibility.pagination}">
+  <a class="pagination-link" th:if="${page.hasPrevious()}" th:href="@{${page.prevUrl}}" rel="prev">
+    <span aria-hidden="true">←</span><span th:text="#{pagination.previous}">Previous</span>
+  </a>
+  <span class="pagination-status" th:text="#{pagination.page(${page.page}, ${page.totalPages})}">Page</span>
+  <a class="pagination-link" th:if="${page.hasNext()}" th:href="@{${page.nextUrl}}" rel="next">
+    <span th:text="#{pagination.next}">Next</span><span aria-hidden="true">→</span>
+  </a>
+</nav>

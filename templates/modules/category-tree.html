@@ -1,0 +1,11 @@
+<ul xmlns:th="https://www.thymeleaf.org" th:fragment="tree (nodes)" class="category-tree">
+  <li th:each="node : ${nodes}" class="category-tree-item card">
+    <a class="category-tree-cover" th:if="${not #strings.isEmpty(node.spec.cover)}" th:href="@{${node.status.permalink}}" tabindex="-1" aria-hidden="true"><img th:src="${node.spec.cover}" th:srcset="|${thumbnail.gen(node.spec.cover, 's')} 400w, ${thumbnail.gen(node.spec.cover, 'm')} 800w|" sizes="(max-width: 768px) 100vw, 320px" alt="" width="800" height="450" loading="lazy" decoding="async" /></a>
+    <div class="category-tree-content">
+      <h2><a th:href="@{${node.status.permalink}}" th:text="${node.spec.displayName}">Category</a></h2>
+      <p th:if="${not #strings.isEmpty(node.spec.description)}" th:text="${node.spec.description}">Description</p>
+      <span class="badge" th:text="#{categories.count(${node.postCount})}">Posts</span>
+    </div>
+    <th:block th:if="${not #lists.isEmpty(node.children)}"><th:block th:replace="~{modules/category-tree :: tree(nodes=${node.children})}" /></th:block>
+  </li>
+</ul>

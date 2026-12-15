@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|${tag.spec.displayName} - ${site.title}|">Tag</title><th:block th:replace="~{modules/seo :: metadata(title=${tag.spec.displayName}, description=${tag.spec.displayName}, permalink=${tag.status.permalink}, image=${tag.spec.cover}, type='page', published=null, modified=null)}" /></head>
+  <th:block th:fragment="content">
+    <section class="page-hero compact-hero"><div class="container"><nav class="breadcrumb" th:aria-label="#{accessibility.breadcrumb}"><a th:href="@{${site.routes.tagsUri}}" th:text="#{nav.tags}">Tags</a><span aria-hidden="true">/</span><span th:text="${tag.spec.displayName}">Tag</span></nav><h1 th:text="|#${tag.spec.displayName}|">Tag</h1><span class="badge" th:text="#{tags.count(${tag.postCount})}">0</span></div></section>
+    <section class="container section">
+      <div class="post-grid" th:classappend="|cards-${theme.config.cards.style ?: 'grid'}|" th:if="${not #lists.isEmpty(posts.items)}"><th:block th:each="item : ${posts.items}"><th:block th:replace="~{modules/post-card :: card(item=${item}, style=${theme.config.cards.style ?: 'grid'})}" /></th:block></div>
+      <th:block th:if="${#lists.isEmpty(posts.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+      <th:block th:replace="~{modules/pagination :: pagination(page=${posts})}" />
+    </section>
+  </th:block>
+</html>

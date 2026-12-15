@@ -1,0 +1,611 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: chen-xi-star-language-halo-setting
+spec:
+  forms:
+    - group: basic
+      label: 基础
+      formSchema:
+        - $formkit: attachment
+          name: logo
+          label: 浅色模式 Logo
+          help: 留空时使用 Halo 系统站点 Logo。
+        - $formkit: attachment
+          name: dark_logo
+          label: 深色模式 Logo
+          help: 留空时回退到浅色 Logo 或系统 Logo。
+        - $formkit: select
+          name: layout
+          label: 全局布局
+          value: standard
+          options: [{label: 紧凑, value: compact}, {label: 标准, value: standard}, {label: 宽屏, value: wide}]
+        - $formkit: number
+          name: content_width
+          label: 内容最大宽度
+          value: 1200
+          min: 800
+          max: 1800
+          help: 单位为 px，阅读页正文仍保持舒适行宽。
+        - $formkit: checkbox
+          name: show_back_to_top
+          label: 显示返回顶部
+          value: true
+    - group: colors
+      label: 配色
+      formSchema:
+        - $formkit: radio
+          name: scheme
+          label: 默认配色
+          value: system
+          options: [{label: 跟随系统, value: system}, {label: 深色, value: dark}, {label: 浅色, value: light}]
+        - $formkit: checkbox
+          name: allow_switch
+          label: 允许访客切换配色
+          value: true
+        - $formkit: color
+          name: primary
+          label: 主色
+          value: "#8b7cf6"
+        - $formkit: color
+          name: accent
+          label: 辅助色
+          value: "#45c8c0"
+    - group: typography
+      label: 排版
+      formSchema:
+        - $formkit: number
+          name: font_size
+          label: 正文字号
+          value: 17
+          min: 14
+          max: 22
+        - $formkit: number
+          name: line_height
+          label: 正文行距
+          value: 1.85
+          min: 1.4
+          max: 2.4
+          step: 0.05
+        - $formkit: number
+          name: card_radius
+          label: 卡片圆角
+          value: 18
+          min: 0
+          max: 36
+        - $formkit: checkbox
+          name: card_shadow
+          label: 卡片阴影
+          value: true
+        - $formkit: checkbox
+          name: card_border
+          label: 卡片边框
+          value: true
+    - group: header
+      label: 页头导航
+      formSchema:
+        - $formkit: checkbox
+          name: sticky
+          label: 吸顶页头
+          value: true
+        - $formkit: checkbox
+          name: show_search
+          label: 显示搜索入口
+          value: true
+        - $formkit: checkbox
+          name: show_user
+          label: 显示用户菜单
+          value: true
+        - $formkit: menuSelect
+          name: menu_name
+          label: 主菜单
+          help: 留空时使用 Halo 主菜单。
+    - group: announcement
+      label: 公告栏
+      formSchema:
+        - $formkit: checkbox
+          name: enabled
+          label: 启用公告
+          value: false
+        - $formkit: text
+          name: text
+          label: 公告文字
+          value: ""
+        - $formkit: text
+          name: url
+          label: 公告链接
+          value: ""
+        - $formkit: select
+          name: style
+          label: 公告样式
+          value: gradient
+          options: [{label: 渐变, value: gradient}, {label: 简洁, value: subtle}, {label: 强调, value: accent}]
+        - $formkit: checkbox
+          name: dismissible
+          label: 允许关闭
+          value: true
+          help: 关闭状态保存在浏览器；公告文字或链接变化后会重新显示。
+    - group: hero
+      label: 首页首屏
+      formSchema:
+        - $formkit: text
+          name: title
+          label: 主标题
+          value: ""
+          help: 留空使用站点标题。
+        - $formkit: textarea
+          name: subtitle
+          label: 副标题
+          value: ""
+          help: 留空使用站点副标题。
+        - $formkit: attachment
+          name: background
+          label: 背景图
+          help: 留空使用内置星空品牌背景。
+        - $formkit: text
+          name: primary_label
+          label: 主按钮文字
+          value: 开始探索
+        - $formkit: text
+          name: primary_url
+          label: 主按钮 URL
+          value: /archives
+        - $formkit: singlePageSelect
+          name: primary_page
+          label: 主按钮独立页面
+          help: 选择后优先于手工 URL。
+        - $formkit: text
+          name: secondary_label
+          label: 副按钮文字
+          value: 关于我们
+        - $formkit: text
+          name: secondary_url
+          label: 副按钮 URL
+          value: /about
+        - $formkit: singlePageSelect
+          name: secondary_page
+          label: 副按钮独立页面
+        - $formkit: checkbox
+          name: show_stats
+          label: 显示统计数据
+          value: true
+        - $formkit: checkbox
+          name: show_scroll_hint
+          label: 显示滚动提示
+          value: true
+    - group: home
+      label: 首页模块
+      formSchema:
+        - $formkit: select
+          name: order
+          label: 模块显隐与排序
+          multiple: true
+          sortable: true
+          clearable: false
+          value: [hero, featured, latest, categories, tags, stats, random, portfolio, docs, series, subscribe]
+          options:
+            - {label: Hero 首屏, value: hero}
+            - {label: 精选文章, value: featured}
+            - {label: 最新文章, value: latest}
+            - {label: 分类导航, value: categories}
+            - {label: 标签云, value: tags}
+            - {label: 站点统计, value: stats}
+            - {label: 随机推荐, value: random}
+            - {label: 作品集, value: portfolio}
+            - {label: 文档中心, value: docs}
+            - {label: 专题系列, value: series}
+            - {label: RSS 订阅, value: subscribe}
+          help: 拖动已选项排序，移除项目即可隐藏模块；旧配置缺失时使用默认顺序。
+        - $formkit: number
+          name: featured_limit
+          label: 精选文章数量
+          value: 4
+          min: 1
+          max: 12
+        - $formkit: postSelect
+          name: featured_post
+          label: 重点文章
+        - $formkit: number
+          name: tag_limit
+          label: 标签云数量
+          value: 30
+          min: 5
+          max: 100
+        - $formkit: number
+          name: random_limit
+          label: 随机推荐数量
+          value: 4
+          min: 1
+          max: 12
+        - $formkit: text
+          name: subscribe_title
+          label: 订阅标题
+          value: 订阅星河来信
+        - $formkit: textarea
+          name: subscribe_description
+          label: 订阅描述
+          value: 通过 RSS 获取最新文章，无需注册，也不会收集邮箱。
+        - $formkit: text
+          name: subscribe_button
+          label: 订阅按钮
+          value: 订阅 RSS
+        - $formkit: text
+          name: subscribe_url
+          label: RSS 地址
+          value: /rss.xml
+    - group: cards
+      label: 文章卡片
+      formSchema:
+        - $formkit: select
+          name: style
+          label: 最新文章卡片样式
+          value: grid
+          options: [{label: 网格, value: grid}, {label: 列表, value: list}, {label: 紧凑, value: compact}]
+        - $formkit: checkbox
+          name: show_cover
+          label: 显示封面
+          value: true
+        - $formkit: checkbox
+          name: show_excerpt
+          label: 显示摘要
+          value: true
+        - $formkit: checkbox
+          name: show_author
+          label: 显示作者
+          value: true
+        - $formkit: checkbox
+          name: show_stats
+          label: 显示阅读与评论数
+          value: true
+    - group: post_sidebar
+      label: 文章侧栏
+      formSchema:
+        - $formkit: checkbox
+          name: show_toc
+          label: 显示文章目录
+          value: true
+        - $formkit: checkbox
+          name: show_author
+          label: 显示作者卡片
+          value: true
+        - $formkit: checkbox
+          name: show_related
+          label: 显示相关文章
+          value: true
+    - group: portfolio
+      label: 作品集
+      formSchema:
+        - $formkit: select
+          name: mode
+          label: 项目来源
+          value: manual
+          options: [{label: 手工卡片, value: manual}, {label: 指定分类, value: category}]
+        - $formkit: categorySelect
+          name: category
+          label: 项目分类
+        - $formkit: number
+          name: limit
+          label: 展示数量
+          value: 6
+          min: 1
+          max: 24
+        - $formkit: checkbox
+          name: filterable
+          label: 启用客户端标签筛选
+          value: true
+        - $formkit: array
+          name: items
+          label: 手工项目
+          value: []
+          upControl: true
+          downControl: true
+          children:
+            - $formkit: text
+              name: title
+              label: 项目名称
+              validation: required
+            - $formkit: textarea
+              name: description
+              label: 项目简介
+            - $formkit: attachment
+              name: cover
+              label: 项目封面
+            - $formkit: text
+              name: url
+              label: 项目链接
+            - $formkit: text
+              name: tags
+              label: 标签
+              help: 使用英文逗号分隔。
+    - group: links
+      label: 友情链接
+      formSchema:
+        - $formkit: array
+          name: items
+          label: 友情链接
+          value: []
+          upControl: true
+          downControl: true
+          children:
+            - $formkit: text
+              name: name
+              label: 网站名称
+              validation: required
+            - $formkit: text
+              name: url
+              label: 网站 URL
+              validation: required
+            - $formkit: attachment
+              name: avatar
+              label: 网站头像
+            - $formkit: textarea
+              name: description
+              label: 网站描述
+            - $formkit: text
+              name: group
+              label: 分组
+              value: 探索
+              validation: required
+    - group: docs
+      label: 文档中心
+      formSchema:
+        - $formkit: categorySelect
+          name: root
+          label: 文档根分类
+          help: 只有使用文档模板或在首页文档模块中才会应用文档逻辑。
+        - $formkit: number
+          name: limit
+          label: 文档树文章上限
+          value: 200
+          min: 10
+          max: 500
+        - $formkit: number
+          name: recent_limit
+          label: 最近更新数量
+          value: 6
+          min: 1
+          max: 20
+        - $formkit: checkbox
+          name: collapsible
+          label: 允许折叠目录
+          value: true
+    - group: series
+      label: 专题系列
+      formSchema:
+        - $formkit: select
+          name: source_type
+          label: 专题来源
+          value: category
+          options: [{label: 分类, value: category}, {label: 标签, value: tag}]
+        - $formkit: categorySelect
+          name: category
+          label: 专题分类
+        - $formkit: tagSelect
+          name: tag
+          label: 专题标签
+        - $formkit: number
+          name: limit
+          label: 专题文章上限
+          value: 100
+          min: 5
+          max: 500
+        - $formkit: checkbox
+          name: show_on_posts
+          label: 在专题文章显示系列导航
+          value: true
+    - group: search
+      label: 搜索
+      formSchema:
+        - $formkit: checkbox
+          name: enabled
+          label: 启用搜索
+          value: true
+          help: 使用官方 Search Widget；插件不可用时显示安全降级说明，不创建自定义搜索路由。
+        - $formkit: checkbox
+          name: docs_enhanced
+          label: 文档页搜索增强
+          value: true
+          help: 仅在 Search Widget 启动时提供入口；搜索状态与结果由插件管理。
+    - group: reading
+      label: 文章阅读
+      formSchema:
+        - $formkit: checkbox
+          name: progress
+          label: 阅读进度条
+          value: true
+        - $formkit: checkbox
+          name: heading_anchors
+          label: 标题锚点
+          value: true
+        - $formkit: checkbox
+          name: code_copy
+          label: 代码复制
+          value: true
+        - $formkit: checkbox
+          name: lightbox
+          label: 图片灯箱
+          value: true
+        - $formkit: checkbox
+          name: share
+          label: 分享按钮
+          value: true
+        - $formkit: checkbox
+          name: previous_next
+          label: 上一篇与下一篇
+          value: true
+    - group: related
+      label: 相关文章
+      formSchema:
+        - $formkit: number
+          name: limit
+          label: 相关文章数量
+          value: 4
+          min: 1
+          max: 12
+        - $formkit: checkbox
+          name: random_fallback
+          label: 无相关文章时随机推荐
+          value: true
+    - group: preferences
+      label: 阅读偏好
+      formSchema:
+        - $formkit: checkbox
+          name: enabled
+          label: 允许访客调整阅读偏好
+          value: true
+        - $formkit: checkbox
+          name: focus_mode
+          label: 允许专注模式
+          value: true
+          help: 专注模式不会隐藏正文、评论和必要导航。
+    - group: donation
+      label: 文章打赏
+      formSchema:
+        - $formkit: checkbox
+          name: enabled
+          label: 启用打赏
+          value: false
+        - $formkit: attachment
+          name: wechat_qr
+          label: 微信收款码
+        - $formkit: attachment
+          name: alipay_qr
+          label: 支付宝收款码
+        - $formkit: textarea
+          name: message
+          label: 感谢语
+          value: 感谢你的支持，让创作持续发光。
+    - group: seo
+      label: SEO
+      formSchema:
+        - $formkit: checkbox
+          name: enable_metadata
+          label: 输出 canonical 与社交元数据
+          value: true
+          help: 若 SEO 插件已输出相同标签，请关闭此项。
+        - $formkit: checkbox
+          name: enable_structured_data
+          label: 输出 JSON-LD 结构化数据
+          value: true
+        - $formkit: text
+          name: og_locale
+          label: Open Graph 区域
+          value: zh_CN
+        - $formkit: attachment
+          name: default_image
+          label: 默认分享图片
+          help: 未配置时使用文章封面或站点 Logo；不伪造未知图片尺寸。
+    - group: social
+      label: RSS 与社交链接
+      formSchema:
+        - $formkit: checkbox
+          name: show_rss
+          label: 显示 RSS
+          value: true
+        - $formkit: text
+          name: rss_url
+          label: RSS 地址
+          value: /rss.xml
+        - $formkit: array
+          name: links
+          label: 社交链接
+          value: []
+          upControl: true
+          downControl: true
+          children:
+            - $formkit: text
+              name: name
+              label: 名称
+              validation: required
+            - $formkit: text
+              name: url
+              label: URL
+              validation: required
+            - $formkit: text
+              name: icon
+              label: 图标文本
+              help: 可选的短文本，例如 GH；留空显示名称首字母。
+    - group: footer
+      label: 页脚
+      formSchema:
+        - $formkit: menuSelect
+          name: menu_name
+          label: 页脚 Halo 菜单
+        - $formkit: checkbox
+          name: show_pages
+          label: 显示独立页面
+          value: true
+        - $formkit: checkbox
+          name: show_stats
+          label: 显示站点统计
+          value: true
+        - $formkit: checkbox
+          name: show_powered_by
+          label: 显示“由 Halo 驱动”
+          value: true
+          help: 关闭后隐藏页脚的“由 Halo 驱动”链接。
+        - $formkit: array
+          name: link_groups
+          label: 快捷链接分组
+          value: []
+          upControl: true
+          downControl: true
+          children:
+            - $formkit: text
+              name: title
+              label: 分组标题
+            - $formkit: array
+              name: links
+              label: 链接
+              value: []
+              children:
+                - $formkit: text
+                  name: name
+                  label: 名称
+                - $formkit: text
+                  name: url
+                  label: URL
+        - $formkit: text
+          name: copyright
+          label: 版权文字
+          value: ""
+          help: 留空时显示站点标题与当前年份。
+        - $formkit: text
+          name: icp_number
+          label: ICP 备案号
+          value: ""
+          help: 填写后自动添加图标并链接至工信部备案系统。
+        - $formkit: attachment
+          name: icp_icon
+          label: ICP 备案图标
+          help: 可选；上传后替换默认图标，清空则恢复默认。
+        - $formkit: text
+          name: police_number
+          label: 公安备案号
+          value: ""
+          help: 填写后自动提取数字编号并链接至公安备案查询页。
+        - $formkit: attachment
+          name: police_icon
+          label: 公安备案图标
+          help: 可选；上传后替换默认图标，清空则恢复默认。
+        - $formkit: textarea
+          name: custom_html
+          label: 自定义 HTML（管理员可信配置）
+          value: ""
+          help: 原样输出。仅管理员可配置；请勿粘贴不可信脚本或凭据。
+    - group: shop
+      label: 商城兼容
+      formSchema:
+        - $formkit: checkbox
+          name: enabled
+          label: 启用商城兼容
+          value: false
+          help: 默认关闭。本主题不绑定或同步独立商城项目，也不调用未经核验的商城 Finder。
+    - group: advanced
+      label: 高级设置
+      formSchema:
+        - $formkit: code
+          name: custom_css
+          label: 自定义 CSS（管理员可信配置）
+          value: ""
+          help: 原样插入页面样式；只用于样式，不接受脚本。

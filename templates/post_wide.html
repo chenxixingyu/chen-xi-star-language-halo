@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head">
+    <title th:text="|${post.spec.title} - ${site.title}|">Wide post</title>
+    <th:block th:replace="~{modules/seo :: metadata(title=${post.spec.title}, description=${post.status.excerpt}, permalink=${post.status.permalink}, image=${post.spec.cover}, type='article', published=${post.spec.publishTime}, modified=${post.status.lastModifyTime})}" />
+  </head>
+  <th:block th:fragment="content">
+    <th:block th:replace="~{modules/article :: article(post=${post}, documentation=false, wide=true)}" />
+  </th:block>
+</html>

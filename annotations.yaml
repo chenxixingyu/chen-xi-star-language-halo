@@ -1,0 +1,93 @@
+apiVersion: v1alpha1
+kind: AnnotationSetting
+metadata:
+  name: chen-xi-star-language-post-annotations
+spec:
+  targetRef:
+    group: content.halo.run
+    kind: Post
+  formSchema:
+    - $formkit: checkbox
+      name: wide_layout
+      label: 宽屏布局
+      on-value: "true"
+      off-value: "false"
+      value: "false"
+    - $formkit: checkbox
+      name: hide_cover
+      label: 隐藏封面
+      on-value: "true"
+      off-value: "false"
+      value: "false"
+    - $formkit: checkbox
+      name: hide_toc
+      label: 隐藏目录
+      on-value: "true"
+      off-value: "false"
+      value: "false"
+    - $formkit: text
+      name: doc_weight
+      label: 文档排序权重
+      value: "0"
+      help: 数字越大越靠前；相同权重按标题排序。必须是字符串。
+      validation: matches:/^-?\d+$/
+    - $formkit: text
+      name: series_weight
+      label: 专题排序权重
+      value: "0"
+      help: 数字越大越靠前；相同权重按标题排序。必须是字符串。
+      validation: matches:/^-?\d+$/
+---
+apiVersion: v1alpha1
+kind: AnnotationSetting
+metadata:
+  name: chen-xi-star-language-page-annotations
+spec:
+  targetRef:
+    group: content.halo.run
+    kind: SinglePage
+  formSchema:
+    - $formkit: checkbox
+      name: wide_layout
+      label: 宽屏布局
+      on-value: "true"
+      off-value: "false"
+      value: "false"
+    - $formkit: checkbox
+      name: hide_cover
+      label: 隐藏封面
+      on-value: "true"
+      off-value: "false"
+      value: "false"
+    - $formkit: checkbox
+      name: hide_toc
+      label: 隐藏目录
+      on-value: "true"
+      off-value: "false"
+      value: "false"
+    - $formkit: text
+      name: doc_weight
+      label: 文档排序权重
+      value: "0"
+      validation: matches:/^-?\d+$/
+    - $formkit: text
+      name: series_weight
+      label: 专题排序权重
+      value: "0"
+      validation: matches:/^-?\d+$/
+---
+apiVersion: v1alpha1
+kind: AnnotationSetting
+metadata:
+  name: chen-xi-star-language-category-annotations
+spec:
+  targetRef:
+    group: content.halo.run
+    kind: Category
+  formSchema:
+    - $formkit: text
+      name: doc_weight
+      label: 文档分类排序权重
+      value: "0"
+      help: 数字越大越靠前；相同权重按标题排序。
+      validation: matches:/^-?\d+$/

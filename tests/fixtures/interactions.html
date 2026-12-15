@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-default-theme="light" data-search-available="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChenXiStarLanguage static interaction fixture</title>
+    <style>
+      [hidden] { display: none !important; }
+      dialog:not([open]) { display: none; }
+      .mobile-drawer { display: block; }
+      .mobile-drawer[hidden] { display: none; }
+      body { font-family: sans-serif; }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var saved = localStorage.getItem("cxsl-theme");
+          var preference = saved || root.dataset.defaultTheme || "system";
+          var dark = preference === "dark" || (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          root.dataset.theme = dark ? "dark" : "light";
+          root.dataset.themePreference = preference;
+          var reading = JSON.parse(localStorage.getItem("cxsl-reading") || "{}");
+          if (reading.fontSize) root.style.setProperty("--cx-reader-font-size", reading.fontSize + "px");
+          if (reading.width) root.dataset.readingWidth = reading.width;
+          if (reading.focus) root.dataset.focus = "true";
+        } catch (_) {
+          root.dataset.theme = root.dataset.defaultTheme === "light" ? "light" : "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body class="site-body layout-standard">
+    <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <aside
+      class="announcement"
+      data-announcement
+      data-announcement-key="Release notes|/news"
+      aria-label="Site announcement"
+    >
+      <a href="/news">Release notes</a>
+      <button type="button" data-dismiss-announcement aria-label="Dismiss announcement">×</button>
+    </aside>
+
+    <header>
+      <nav aria-label="Primary navigation"><a href="/" data-menu-link="/">Home</a></nav>
+      <details class="theme-menu">
+        <summary aria-label="Change color scheme">Theme</summary>
+        <div class="dropdown-menu" role="group" aria-label="Change color scheme">
+          <button type="button" data-theme-choice="system">System</button>
+          <button type="button" data-theme-choice="light">Light</button>
+          <button type="button" data-theme-choice="dark">Dark</button>
+        </div>
+      </details>
+      <details data-user-menu>
+        <summary aria-label="Open user menu">Account</summary>
+        <div class="dropdown-menu"><a href="/uc">Account</a><a href="/logout">Log out</a></div>
+      </details>
+      <button type="button" data-search-open aria-label="Search">Search</button>
+      <button
+        type="button"
+        data-mobile-menu-open
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >Menu</button>
+      <div id="mobile-menu" data-mobile-menu hidden>
+        <div data-mobile-menu-close aria-hidden="true"></div>
+        <div role="dialog" aria-modal="true" aria-label="Mobile navigation">
+          <button type="button" data-mobile-menu-close aria-label="Close menu">Close</button>
+          <nav aria-label="Mobile navigation"><a href="/" data-menu-link="/">Home</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="reading-preferences" aria-labelledby="preferences-title">
+        <h2 id="preferences-title">Reading preferences</h2>
+        <button type="button" data-preferences-reset>Reset</button>
+        <button type="button" data-font-decrease aria-label="Decrease text size">A−</button>
+        <output data-font-size-output aria-live="polite">17</output>
+        <button type="button" data-font-increase aria-label="Increase text size">A+</button>
+        <button type="button" data-reading-width="standard">Standard</button>
+        <button type="button" data-reading-width="wide">Wide</button>
+        <button type="button" data-focus-toggle aria-pressed="false">Focus mode</button>
+      </section>
+
+      <article class="article-page">
+        <h1>Static article</h1>
+        <div class="article-layout">
+          <div class="article-main">
+            <div class="prose" data-article-content>
+              <h2>First section</h2>
+              <p>Fixture content for static acceptance testing.</p>
+              <pre><code>const answer = 42;</code></pre>
+              <h2>Second section</h2>
+              <p>Additional content.</p>
+              <table><thead><tr><th>Column</th></tr></thead><tbody><tr><td>Value</td></tr></tbody></table>
+              <a href="https://example.com" target="_blank">External reference</a>
+              <img src="../../screenshot.png" alt="Nebula preview" width="1600" height="900" />
+              <div style="height: 1200px" aria-hidden="true"></div>
+            </div>
+          </div>
+          <aside aria-label="Table of contents">
+            <nav data-toc-container>
+              <h2>On this page</h2>
+              <div data-toc><p>No headings</p></div>
+            </nav>
+          </aside>
+        </div>
+        <div class="button-row"><button type="button" data-copy-link>Copy link</button><button type="button" data-donation-open>Support the author</button></div>
+        <section data-comments-region aria-label="Comments"><h2>Comments</h2><p>Static comment mount point</p></section>
+        <dialog data-donation-dialog aria-label="Thank you for your support"><button type="button" data-close-dialog aria-label="Close dialog">×</button><p>Thank you</p></dialog>
+      </article>
+
+      <section data-portfolio aria-label="Portfolio">
+        <div data-portfolio-filters role="group" aria-label="Filter projects by tag">
+          <button type="button" data-portfolio-filter="all" aria-pressed="true">All</button>
+        </div>
+        <p data-portfolio-filter-status role="status" aria-live="polite">Showing 2 projects</p>
+        <article data-project="nebula" data-tags="design, web">
+          <h3>Nebula</h3>
+        </article>
+        <article data-project="handbook" data-tags="docs">
+          <h3>Handbook</h3>
+        </article>
+      </section>
+
+      <section aria-label="Related stories">
+        <div data-related-grid data-related-limit="2">
+          <div class="related-item" data-relevance="2" data-published="100"><article class="post-card" data-post-id="story-a">Story A</article></div>
+          <div class="related-item" data-relevance="9" data-published="200"><article class="post-card" data-post-id="story-b">Story B</article></div>
+          <div class="related-item" data-relevance="10" data-published="300"><article class="post-card" data-post-id="story-a">Story A duplicate</article></div>
+          <div class="related-item" data-relevance="1" data-published="400"><article class="post-card" data-post-id="story-c">Story C</article></div>
+        </div>
+      </section>
+
+      <section aria-label="Documentation navigation">
+        <ul class="docs-tree"><li class="docs-category" data-doc-weight="1" data-doc-title="Guide"><div class="docs-category-row"><a href="/docs">Guide</a><button type="button" data-doc-toggle aria-expanded="true" aria-label="Collapse" data-collapse-label="Collapse" data-expand-label="Expand">Toggle</button></div><ul class="docs-post-list"><li data-doc-weight="1" data-doc-title="Intro"><a href="/docs/intro">Intro</a></li></ul></li></ul>
+        <nav class="docs-navigation"><ol data-docs-order data-current-post="doc-3" hidden><li data-doc-weight="1" data-doc-title="Intro" data-post-id="doc-1" data-permalink="/docs/intro" data-title="Intro"></li><li data-doc-weight="10" data-doc-title="Advanced" data-post-id="doc-2" data-permalink="/docs/advanced" data-title="Advanced"></li><li data-doc-weight="5" data-doc-title="Reference" data-post-id="doc-3" data-permalink="/docs/reference" data-title="Reference"></li></ol><a data-doc-previous hidden><span></span></a><a data-doc-next hidden><span></span></a></nav>
+        <ol data-docs-recent data-recent-limit="2"><li data-doc-modified="100">Oldest</li><li data-doc-modified="300">Newest</li><li data-doc-modified="200">Middle</li></ol>
+      </section>
+
+      <section class="series-panel" aria-label="Series"><p data-series-progress></p><ol data-series-list data-current-post="series-2"><li data-series-weight="1" data-series-title="One" data-post-id="series-1" data-permalink="/series/one" data-title="One"><a href="/series/one">One</a></li><li data-series-weight="10" data-series-title="Three" data-post-id="series-3" data-permalink="/series/three" data-title="Three"><a href="/series/three">Three</a></li><li data-series-weight="5" data-series-title="Two" data-post-id="series-2" data-permalink="/series/two" data-title="Two"><a href="/series/two">Two</a></li></ol><a data-series-previous hidden><span></span></a><a data-series-next hidden><span></span></a></section>
+    </main>
+
+    <footer><nav aria-label="Social links"><a data-rss-link href="/rss.xml">RSS feed</a><a data-social-link href="https://example.com" target="_blank" rel="noopener noreferrer">Example</a></nav></footer>
+    <button type="button" data-back-to-top hidden aria-label="Back to top">Top</button>
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+
+    <dialog data-search-dialog aria-label="Search content">
+      <button type="button" data-close-dialog aria-label="Close dialog">×</button>
+      <div data-search-state="unavailable" role="status">
+        <strong>Search unavailable</strong>
+        <p>Search Widget is not installed or enabled.</p>
+        <a href="/categories">Categories</a>
+        <a href="/tags">Tags</a>
+      </div>
+      <div class="sr-only" data-search-state="loading">Loading</div>
+      <div class="sr-only" data-search-state="error">Error</div>
+      <div class="sr-only" data-search-state="empty">No results</div>
+    </dialog>
+
+    <dialog data-lightbox aria-label="Article image">
+      <button type="button" data-close-lightbox aria-label="Close image preview">×</button>
+      <button type="button" data-lightbox-previous aria-label="Previous image">‹</button>
+      <figure>
+        <img data-lightbox-image alt="" width="1200" height="800" />
+        <figcaption data-lightbox-caption></figcaption>
+      </figure>
+      <button type="button" data-lightbox-next aria-label="Next image">›</button>
+      <p data-lightbox-count aria-live="polite"></p>
+    </dialog>
+
+    <script>
+      if (new URLSearchParams(window.location.search).has("updated")) {
+        document.querySelector("[data-announcement]").setAttribute("data-announcement-key", "Updated release|/news");
+      }
+      window.CXSL_MESSAGES = {
+        copied: "Copied",
+        copyCode: "Copy code",
+        copyFailed: "Copy failed",
+        linkCopied: "Link copied",
+        anchor: "Copy link to this section",
+        openImage: "View image: {0}",
+        shareUnavailable: "Sharing unavailable",
+        themeChanged: "Theme changed to {0}",
+        preferencesSaved: "Saved",
+        preferencesReset: "Reset",
+        imageOf: "Image {0} of {1}",
+        noCode: "No code",
+        themeSystem: "System",
+        themeLight: "Light",
+        themeDark: "Dark",
+        menuOpen: "Menu opened",
+        menuClosed: "Menu closed",
+        focusMode: "Focus mode",
+        exitFocusMode: "Exit focus mode",
+        dismissed: "Announcement dismissed",
+        filterStatus: "Showing {0} projects",
+        filterAll: "All",
+        seriesProgress: "{0} stories; currently reading {1}",
+        scrollProgress: "Reading progress {0}%"
+      };
+      window.CXSL_OPTIONS = {
+        lightbox: true,
+        headingAnchors: true,
+        codeCopy: true,
+        collapsibleDocs: true
+      };
+    </script>
+    <script src="../../templates/assets/js/theme.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head"><title th:text="|#{archives.title} - ${site.title}|">Archives</title><th:block th:replace="~{modules/seo :: metadata(title=#{archives.title}, description=#{archives.description}, permalink=${site.routes.archivesUri}, image=null, type='page', published=null, modified=null)}" /></head>
+  <th:block th:fragment="content">
+    <section class="page-hero compact-hero"><div class="container"><span class="eyebrow" th:text="#{nav.archives}">Archives</span><h1 th:text="#{archives.title}">Archives</h1><p th:text="#{archives.description}">Description</p></div></section>
+    <section class="container section archive-list" th:if="${not #lists.isEmpty(archives.items)}">
+      <div class="archive-year" th:each="archive : ${archives.items}">
+        <h2 th:text="#{archives.year(${archive.year})}">Year</h2>
+        <section class="archive-month" th:each="month : ${archive.months}">
+          <div class="archive-month-heading"><h3 th:text="#{archives.month(${month.month})}">Month</h3><span class="badge" th:text="#{archives.count(${month.posts.size()})}">0</span></div>
+          <ol><li th:each="item : ${month.posts}"><time th:datetime="${item.spec.publishTime}" th:text="${#temporals.format(item.spec.publishTime, 'MM-dd')}">Date</time><a th:href="@{${item.status.permalink}}" th:text="${item.spec.title}">Post</a></li></ol>
+        </section>
+      </div>
+    </section>
+    <section class="container section" th:if="${#lists.isEmpty(archives.items)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></section>
+    <div class="container"><th:block th:replace="~{modules/pagination :: pagination(page=${archives})}" /></div>
+  </th:block>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(head=~{::head}, content=~{::content})}">
+  <head th:fragment="head">
+    <title th:text="|#{categories.title} - ${site.title}|">Categories</title>
+    <th:block th:replace="~{modules/seo :: metadata(title=#{categories.title}, description=#{categories.description}, permalink=${site.routes.categoriesUri}, image=null, type='page', published=null, modified=null)}" />
+  </head>
+  <th:block th:fragment="content">
+    <section class="page-hero compact-hero"><div class="container"><span class="eyebrow" th:text="#{nav.categories}">Categories</span><h1 th:text="#{categories.title}">Categories</h1><p th:text="#{categories.description}">Description</p></div></section>
+    <section class="container section" th:with="categoryTree=${categoryFinder.listAsTree()}">
+      <th:block th:if="${not #lists.isEmpty(categoryTree)}"><th:block th:replace="~{modules/category-tree :: tree(nodes=${categoryTree})}" /></th:block>
+      <th:block th:if="${#lists.isEmpty(categoryTree)}"><th:block th:replace="~{modules/empty-state :: empty(title=null, description=null)}" /></th:block>
+    </section>
+  </th:block>
+</html>

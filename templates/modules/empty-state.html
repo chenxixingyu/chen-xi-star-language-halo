@@ -1,0 +1,6 @@
+<div xmlns:th="https://www.thymeleaf.org" th:fragment="empty (title, description)" class="empty-state" th:with="defaultTitle=#{empty.title},defaultDescription=#{empty.description}">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 5 5.8 19.2L57 30l-19.2 5.8L32 55l-5.8-19.2L7 30l19.2-5.8L32 5Z" /><circle cx="53" cy="11" r="3" /></svg>
+  <h2 th:text="${title ?: defaultTitle}">Nothing here</h2>
+  <p th:text="${description ?: defaultDescription}">No content yet.</p>
+  <a class="button button-secondary" th:href="@{/}" th:text="#{empty.backHome}">Home</a>
+</div>
