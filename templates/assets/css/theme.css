@@ -245,6 +245,22 @@ li {
   margin-block: clamp(36px, 5vw, 60px);
 }
 
+@media (min-width: 90rem) {
+  .layout-wide .post-grid:not(.cards-list):not(.cards-compact),
+  .layout-wide .cards-grid,
+  .layout-wide .portfolio-grid,
+  .layout-wide .links-grid,
+  .layout-wide .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .layout-wide .section,
+  .layout-wide .section-block,
+  .layout-wide .home-module {
+    margin-block: clamp(56px, 5vw, 76px);
+  }
+}
+
 .sr-only {
   position: absolute !important;
   width: 1px !important;

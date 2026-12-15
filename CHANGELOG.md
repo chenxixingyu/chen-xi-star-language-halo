@@ -16,6 +16,18 @@ All notable changes to this project are documented here. The format follows [Kee
 - Repository checks are static checks and local browser-fixture tests only; no Halo runtime test is claimed. / 仓库检查仅包括静态检查和本地浏览器 fixture 测试，不声明 Halo 运行测试已通过。
 - The manifest, package metadata, documentation, and root license consistently declare private, all-rights-reserved terms. Asset provenance and legal review remain the distributor's responsibility. / 清单、包元数据、文档和根许可证统一为私有、保留所有权利的条款；素材来源确认和法律审查仍由分发方负责。
 
+## [1.0.2] - 2026-12-16
+
+### Fixed / 修复
+
+- Excluded the current post from related results and restored shared tag/category relevance scoring. / 修复相关阅读混入当前文章的问题，并恢复共同标签与分类的相关度评分。
+- Restored documentation tree collapse toggles for categories with direct posts. / 修复含直属文章的文档分类不显示折叠按钮的问题。
+- Made manual portfolio items respect the configured display limit. / 修复手工项目不受作品集展示数量限制的问题。
+- Stabilized featured and random post counts after excluding the highlighted post. / 修复精选与随机推荐排除重点文章后数量不足或漂移的问题。
+- Made empty Hero, subscription, and SEO text fields fall back to their documented defaults. / 修复 Hero、订阅及 SEO 文本留空后未按说明回退的问题。
+- Prevented previously dismissed announcements from staying hidden when dismissal is disabled, and ignored saved reading preferences when those controls are disabled. / 修复不可关闭公告仍受历史关闭状态影响，以及禁用阅读偏好后旧专注状态仍生效的问题。
+- Gave the wide global layout a distinct desktop card density without overriding the separate content-width setting. / 让宽屏全局布局在桌面端呈现不同的卡片密度，同时不覆盖独立的内容宽度设置。
+
 ## [1.0.1] - 2026-12-15
 
 ### Added / 新增
@@ -42,5 +54,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Added content, taxonomy, author, archive, error, documentation, series, and portfolio template structure. / 增加内容、分类体系、作者、归档、错误、文档、专题和作品集模板结构。
 
 [Unreleased]: #unreleased--未发布
+[1.0.2]: #102---2026-12-16
 [1.0.1]: #101---2026-12-15
 [1.0.0]: #100---2026-12-13

@@ -21,10 +21,12 @@
           var dark = preference === "dark" || (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
           root.dataset.theme = dark ? "dark" : "light";
           root.dataset.themePreference = preference;
-          var reading = JSON.parse(localStorage.getItem("cxsl-reading") || "{}");
-          if (reading.fontSize) root.style.setProperty("--cx-reader-font-size", reading.fontSize + "px");
-          if (reading.width) root.dataset.readingWidth = reading.width;
-          if (reading.focus) root.dataset.focus = "true";
+          if (root.dataset.preferencesAllowed !== "false") {
+            var reading = JSON.parse(localStorage.getItem("cxsl-reading") || "{}");
+            if (reading.fontSize) root.style.setProperty("--cx-reader-font-size", reading.fontSize + "px");
+            if (reading.width) root.dataset.readingWidth = reading.width;
+            if (reading.focus && root.dataset.focusAllowed !== "false") root.dataset.focus = "true";
+          }
         } catch (_) {
           root.dataset.theme = root.dataset.defaultTheme === "light" ? "light" : "dark";
         }
@@ -210,6 +212,15 @@
         codeCopy: true,
         collapsibleDocs: true
       };
+    </script>
+    <script>
+      if (new URLSearchParams(location.search).get("announcement") === "locked") {
+        document.querySelector("[data-dismiss-announcement]")?.remove();
+      }
+      if (new URLSearchParams(location.search).get("preferences") === "disabled") {
+        document.documentElement.dataset.preferencesAllowed = "false";
+        document.documentElement.dataset.focusAllowed = "false";
+      }
     </script>
     <script src="../../templates/assets/js/theme.js"></script>
   </body>

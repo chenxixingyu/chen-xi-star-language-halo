@@ -5,7 +5,7 @@
 ChenXiStarLanguage (宸熙星语) is a content-first, dark-technology-inspired theme for [Halo](https://halo.run). The theme manifest describes blogs, magazines, documentation, series, and portfolios in one configurable package.
 
 - **Theme ID:** `chen-xi-star-language-halo`
-- **Theme version:** `1.0.1`
+- **Theme version:** `1.0.2`
 - **Required Halo:** `>=2.26.0`
 - **Theme setting name:** `chen-xi-star-language-halo-setting`
 
@@ -148,8 +148,8 @@ python3 scripts/package.py
 Outputs are written to `dist/`:
 
 ```text
-chen-xi-star-language-halo-1.0.1.zip
-chen-xi-star-language-halo-1.0.1.zip.sha256
+chen-xi-star-language-halo-1.0.2.zip
+chen-xi-star-language-halo-1.0.2.zip.sha256
 ```
 
 The packager runs validation first, includes only runtime theme files plus the root bilingual READMEs and proprietary license, and creates a deterministic ZIP whose sole root is `chen-xi-star-language-halo/`. It excludes `.git`, `.github`, `tests`, `scripts`, `dist`, `node_modules`, Playwright configuration/results, and other development-only files.
@@ -157,13 +157,13 @@ The packager runs validation first, includes only runtime theme files plus the r
 Every build is checked for ZIP CRC errors, duplicate or unsafe paths, forbidden development content, and a matching SHA256 digest. To verify an existing archive and its `.sha256` sidecar without rebuilding:
 
 ```bash
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.1.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
 ```
 
 On Linux or macOS, the digest can additionally be compared with `sha256sum`. Because the sidecar records the ZIP filename without a directory, run it from `dist/`:
 
 ```bash
-cd dist && sha256sum -c chen-xi-star-language-halo-1.0.1.zip.sha256
+cd dist && sha256sum -c chen-xi-star-language-halo-1.0.2.zip.sha256
 ```
 
 ## Optional plugins

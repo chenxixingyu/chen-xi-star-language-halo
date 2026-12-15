@@ -4,7 +4,7 @@
   xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
   th:lang="${#locale.toLanguageTag}"
   th:fragment="html (head, content)"
-  th:attr="data-default-theme=${theme.config.colors.scheme ?: 'system'},data-search-available=${pluginFinder.available('PluginSearchWidget')},data-layout=${theme.config.basic.layout ?: 'standard'}"
+  th:attr="data-default-theme=${theme.config.colors.scheme ?: 'system'},data-search-available=${pluginFinder.available('PluginSearchWidget')},data-layout=${theme.config.basic.layout ?: 'standard'},data-preferences-allowed=${theme.config.preferences.enabled},data-focus-allowed=${theme.config.preferences.enabled and theme.config.preferences.focus_mode}"
   th:style="|--cx-primary:${theme.config.colors.primary ?: '#8b7cf6'};--cx-accent:${theme.config.colors.accent ?: '#45c8c0'};--cx-font-size:${theme.config.typography.font_size ?: 17}px;--cx-line-height:${theme.config.typography.line_height ?: 1.85};--cx-radius:${theme.config.typography.card_radius ?: 18}px;--cx-content-width:${theme.config.basic.content_width ?: 1200}px|"
 >
   <head>
@@ -22,10 +22,12 @@
           var dark = preference === "dark" || (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
           root.dataset.theme = dark ? "dark" : "light";
           root.dataset.themePreference = preference;
-          var reading = JSON.parse(localStorage.getItem("cxsl-reading") || "{}");
-          if (reading.fontSize) root.style.setProperty("--cx-reader-font-size", reading.fontSize + "px");
-          if (reading.width) root.dataset.readingWidth = reading.width;
-          if (reading.focus) root.dataset.focus = "true";
+          if (root.dataset.preferencesAllowed !== "false") {
+            var reading = JSON.parse(localStorage.getItem("cxsl-reading") || "{}");
+            if (reading.fontSize) root.style.setProperty("--cx-reader-font-size", reading.fontSize + "px");
+            if (reading.width) root.dataset.readingWidth = reading.width;
+            if (reading.focus && root.dataset.focusAllowed !== "false") root.dataset.focus = "true";
+          }
         } catch (_) {
           var fallback = root.dataset.defaultTheme || "system";
           root.dataset.theme = fallback === "dark" || (fallback === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";

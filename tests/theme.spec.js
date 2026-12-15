@@ -92,6 +92,33 @@ test("dismissed announcement remains hidden after reload", async ({ page }) => {
   await expect(page.locator("[data-announcement]")).toBeVisible();
 });
 
+test("non-dismissible announcement ignores a previous dismissal", async ({ page }) => {
+  const key = await page.locator("[data-announcement]").getAttribute("data-announcement-key");
+  const hash = await page.evaluate((value) => {
+    let first = 2166136261;
+    let second = 2246822519;
+    for (let index = 0; index < value.length; index += 1) {
+      const code = value.charCodeAt(index);
+      first = Math.imul(first ^ code, 16777619);
+      second = Math.imul(second ^ code, 3266489917);
+    }
+    return value.length.toString(36) + "-" + (first >>> 0).toString(36) + "-" + (second >>> 0).toString(36);
+  }, key || "");
+  await page.evaluate((storageKey) => localStorage.setItem(storageKey, "dismissed"), `cxsl-announcement:${hash}`);
+  await page.goto(fixtureUrl + "?announcement=locked");
+  await expect(page.locator("[data-announcement]")).toBeVisible();
+  await expect(page.locator("[data-dismiss-announcement]")).toHaveCount(0);
+});
+
+test("disabled preferences do not restore saved focus or width", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("cxsl-reading", JSON.stringify({ fontSize: 20, width: "wide", focus: true })));
+  await page.goto(fixtureUrl + "?preferences=disabled");
+  const root = page.locator("html");
+  await expect(root).not.toHaveAttribute("data-focus", "true");
+  await expect(root).not.toHaveAttribute("data-reading-width", "wide");
+  await expect(root).not.toHaveAttribute("style", /--cx-reader-font-size/);
+});
+
 test("reading preferences change font, width, and focus and can reset", async ({
   page,
 }) => {

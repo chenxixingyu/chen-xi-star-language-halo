@@ -32,7 +32,7 @@ Build and verify the installable archive with:
 
 ```bash
 python3 scripts/package.py
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.1.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
 ```
 
 If you changed the version, replace the example archive name with the actual version.
@@ -102,7 +102,7 @@ Playwright 测试使用静态本地 fixture，不会启动 Halo、渲染 Thymele
 
 ```bash
 python3 scripts/package.py
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.1.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
 ```
 
 如果修改了版本号，请将示例中的压缩包名称替换为实际版本。

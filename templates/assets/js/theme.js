@@ -116,11 +116,14 @@
 
   function initAnnouncement() {
     all("[data-announcement]").forEach(function (announcement) {
+      var dismiss = announcement.querySelector("[data-dismiss-announcement]");
+      if (!dismiss) {
+        announcement.hidden = false;
+        return;
+      }
       var content = announcement.getAttribute("data-announcement-key") || announcement.textContent.trim();
       var key = "cxsl-announcement:" + contentHash(content);
       announcement.hidden = storage.get(key) === "dismissed";
-      var dismiss = announcement.querySelector("[data-dismiss-announcement]");
-      if (!dismiss) return;
       dismiss.addEventListener("click", function () {
         storage.set(key, "dismissed");
         announcement.hidden = true;
@@ -876,7 +879,8 @@
     var defaultSize = clamp(Math.round(numberValue(parseFloat(getComputedStyle(root).getPropertyValue("--cx-font-size")), 17)), 14, 24);
     var minimum = 14;
     var maximum = 24;
-    var saved = parseJSON(storage.get("cxsl-reading"), {});
+    var preferencesAllowed = root.dataset.preferencesAllowed !== "false";
+    var saved = preferencesAllowed ? parseJSON(storage.get("cxsl-reading"), {}) : {};
     var state = normalise(saved);
 
     function normalise(value) {
@@ -885,7 +889,7 @@
       return {
         fontSize: clamp(Math.round(size), minimum, maximum),
         width: value.width === "wide" ? "wide" : "standard",
-        focus: value.focus === true || value.focus === "true"
+        focus: root.dataset.focusAllowed !== "false" && (value.focus === true || value.focus === "true")
       };
     }
 
@@ -919,7 +923,7 @@
     }
 
     apply(state);
-    if (!controls.length) return;
+    if (!controls.length || !preferencesAllowed) return;
 
     all("[data-font-decrease]").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -941,6 +945,7 @@
     });
     all("[data-focus-toggle]").forEach(function (button) {
       button.addEventListener("click", function () {
+        if (root.dataset.focusAllowed === "false") return;
         apply({ fontSize: state.fontSize, width: state.width, focus: !state.focus });
         save(true);
       });
@@ -1144,6 +1149,17 @@
     });
   }
 
+  function initHomePostLimits() {
+    ["featured", "random"].forEach(function (kind) {
+      var grid = document.querySelector("[data-" + kind + "-limit]");
+      if (!grid) return;
+      var limit = Number(grid.getAttribute("data-" + kind + "-limit"));
+      if (!Number.isFinite(limit) || limit < 0) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(".post-card"));
+      cards.slice(limit).forEach(function (card) { card.remove(); });
+    });
+  }
+
   function initRecentDocuments() {
     all("[data-docs-recent]").forEach(function (list) {
       var hasLimit = list.hasAttribute("data-recent-limit");
@@ -1324,6 +1340,7 @@
       initReadingPreferences,
       initPageScroll,
       initPortfolio,
+      initHomePostLimits,
       initRelatedPosts,
       initRecentDocuments,
       initDocumentation,

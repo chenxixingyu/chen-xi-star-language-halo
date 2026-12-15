@@ -42,7 +42,7 @@ spec:
         description: 展示由分类或标签组织的专题文章目录。
         screenshot: /templates/assets/images/original-template-previews/page-series.jpg
         file: page_series.html
-  version: 1.0.1
+  version: 1.0.2
   requires: ">=2.26.0"
   license:
     - name: Private
