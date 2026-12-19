@@ -16,6 +16,12 @@ All notable changes to this project are documented here. The format follows [Kee
 - Repository checks are static checks and local browser-fixture tests only; no Halo runtime test is claimed. / 仓库检查仅包括静态检查和本地浏览器 fixture 测试，不声明 Halo 运行测试已通过。
 - The manifest, package metadata, documentation, and root license consistently declare GPL-3.0 terms. Asset provenance and legal review remain the distributor's responsibility. / 清单、包元数据、文档和根许可证统一声明 GPL-3.0 条款；素材来源确认和法律审查仍由分发方负责。
 
+## [1.0.4] - 2026-12-20
+
+### Changed / 变更
+
+- Updated the theme author website and project documentation to use `https://chenxixingyu.com/`. / 将主题作者网站和项目文档中的站点地址更新为 `https://chenxixingyu.com/`。
+
 ## [1.0.3] - 2026-12-19
 
 ### Changed / 变更
@@ -62,6 +68,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Added content, taxonomy, author, archive, error, documentation, series, and portfolio template structure. / 增加内容、分类体系、作者、归档、错误、文档、专题和作品集模板结构。
 
 [Unreleased]: #unreleased--未发布
+[1.0.4]: #104---2026-12-20
 [1.0.3]: #103---2026-12-19
 [1.0.2]: #102---2026-12-16
 [1.0.1]: #101---2026-12-15

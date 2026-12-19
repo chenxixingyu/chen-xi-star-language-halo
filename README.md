@@ -5,11 +5,12 @@
 ChenXiStarLanguage (宸熙星语) is a content-first, dark-technology-inspired theme for [Halo](https://halo.run). The theme manifest describes blogs, magazines, documentation, series, and portfolios in one configurable package.
 
 - **Theme ID:** `chen-xi-star-language-halo`
-- **Theme version:** `1.0.3`
+- **Theme version:** `1.0.4`
 - **Required Halo:** `>=2.26.0`
 - **Theme setting name:** `chen-xi-star-language-halo-setting`
+- **Website:** https://chenxixingyu.com/
 
-> **Validation scope:** this repository provides static validation, package-integrity checks, and Playwright tests against local HTML fixtures. The fixture suite does not install Halo and is not, by itself, evidence of Halo runtime integration. Separately, release 1.0.2 was deployed to and checked on [cxsl.top](https://cxsl.top/) with Halo 2.27.4: 26 browser tests passed, 18 routes returned their expected 200/404 responses, and 18 responsive checks found no horizontal overflow. Real iOS Safari/WeChat browsers and authenticated comment workflows still require separate verification. Before supporting another Halo version or plugin combination, repeat the runtime checks on a disposable instance with your intended content and plugins.
+> **Validation scope:** this repository provides static validation, package-integrity checks, and Playwright tests against local HTML fixtures. The fixture suite does not install Halo and is not, by itself, evidence of Halo runtime integration. Separately, release 1.0.2 was deployed to and checked on the live Halo 2.27.4 production site: 26 browser tests passed, 18 routes returned their expected 200/404 responses, and 18 responsive checks found no horizontal overflow. Real iOS Safari/WeChat browsers and authenticated comment workflows still require separate verification. Before supporting another Halo version or plugin combination, repeat the runtime checks on a disposable instance with your intended content and plugins.
 
 ## Features
 
@@ -148,8 +149,8 @@ python3 scripts/package.py
 Outputs are written to `dist/`:
 
 ```text
-chen-xi-star-language-halo-1.0.3.zip
-chen-xi-star-language-halo-1.0.3.zip.sha256
+chen-xi-star-language-halo-1.0.4.zip
+chen-xi-star-language-halo-1.0.4.zip.sha256
 ```
 
 The packager runs validation first, includes only runtime theme files plus the root bilingual READMEs and GPL-3.0 license, and creates a deterministic ZIP whose sole root is `chen-xi-star-language-halo/`. It excludes `.git`, `.github`, `tests`, `scripts`, `dist`, `node_modules`, Playwright configuration/results, and other development-only files.
@@ -157,13 +158,13 @@ The packager runs validation first, includes only runtime theme files plus the r
 Every build is checked for ZIP CRC errors, duplicate or unsafe paths, forbidden development content, and a matching SHA256 digest. To verify an existing archive and its `.sha256` sidecar without rebuilding:
 
 ```bash
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.3.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.4.zip
 ```
 
 On Linux or macOS, the digest can additionally be compared with `sha256sum`. Because the sidecar records the ZIP filename without a directory, run it from `dist/`:
 
 ```bash
-cd dist && sha256sum -c chen-xi-star-language-halo-1.0.3.zip.sha256
+cd dist && sha256sum -c chen-xi-star-language-halo-1.0.4.zip.sha256
 ```
 
 ## Optional plugins
