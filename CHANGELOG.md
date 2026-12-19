@@ -16,6 +16,12 @@ All notable changes to this project are documented here. The format follows [Kee
 - Repository checks are static checks and local browser-fixture tests only; no Halo runtime test is claimed. / 仓库检查仅包括静态检查和本地浏览器 fixture 测试，不声明 Halo 运行测试已通过。
 - The manifest, package metadata, documentation, and root license consistently declare GPL-3.0 terms. Asset provenance and legal review remain the distributor's responsibility. / 清单、包元数据、文档和根许可证统一声明 GPL-3.0 条款；素材来源确认和法律审查仍由分发方负责。
 
+## [1.0.5] - 2026-12-20
+
+### Changed / 变更
+
+- Added a square theme icon at `templates/assets/images/theme-icon.png` and pointed `theme.yaml` `logo` to its absolute asset URL so Halo Console displays the theme logo. / 新增 `templates/assets/images/theme-icon.png` 方形主题图标，并将 `theme.yaml` 的 `logo` 改为该资源的绝对地址，使 Halo 控制台正确显示主题 Logo。
+
 ## [1.0.4] - 2026-12-20
 
 ### Changed / 变更
@@ -68,6 +74,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Added content, taxonomy, author, archive, error, documentation, series, and portfolio template structure. / 增加内容、分类体系、作者、归档、错误、文档、专题和作品集模板结构。
 
 [Unreleased]: #unreleased--未发布
+[1.0.5]: #105---2026-12-20
 [1.0.4]: #104---2026-12-20
 [1.0.3]: #103---2026-12-19
 [1.0.2]: #102---2026-12-16

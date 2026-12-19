@@ -11,7 +11,7 @@ spec:
   homepage: https://github.com/chenxixingyu/chen-xi-star-language-halo
   repo: https://github.com/chenxixingyu/chen-xi-star-language-halo.git
   issues: https://github.com/chenxixingyu/chen-xi-star-language-halo/issues
-  logo: /templates/assets/images/original-mascot-avatar.png
+  logo: https://chenxixingyu.com/themes/chen-xi-star-language-halo/assets/images/theme-icon.png
   settingName: chen-xi-star-language-halo-setting
   configMapName: chen-xi-star-language-halo-configmap
   customTemplates:
@@ -46,7 +46,7 @@ spec:
         description: 展示由分类或标签组织的专题文章目录。
         screenshot: /templates/assets/images/original-template-previews/page-series.jpg
         file: page_series.html
-  version: 1.0.4
+  version: 1.0.5
   requires: ">=2.26.0"
   license:
     - name: GPL-3.0

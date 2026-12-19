@@ -384,7 +384,12 @@ class RepositoryValidator:
                     seen_files.add(filename)
                     self._require_file(self.root / "templates" / filename, location)
                 self._check_manifest_asset(entry.get("screenshot"), f"{location}.screenshot", image=True)
-        self._check_manifest_asset(spec.get("logo"), "spec.logo", image=True)
+        logo = spec.get("logo")
+        if isinstance(logo, str) and logo.startswith("https://"):
+            if not logo.lower().split("?")[0].endswith((".png", ".jpg", ".jpeg", ".webp")):
+                self.error(self.root / "theme.yaml", "spec.logo URL must reference PNG, JPEG, or WebP")
+        else:
+            self._check_manifest_asset(logo, "spec.logo", image=True)
 
         templates = self.root / "templates"
         for path in sorted(templates.rglob("*.html")):
