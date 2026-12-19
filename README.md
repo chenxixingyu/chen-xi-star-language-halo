@@ -173,6 +173,15 @@ cd dist && sha256sum -c chen-xi-star-language-halo-1.0.3.zip.sha256
 - **Store integrations:** disabled by default. No unverified store Finder, synchronization service, or backend is included.
 - **Authentication:** Halo's default login, registration, recovery, and logout flow remains in control. The theme does not override `gateway_fragments` templates.
 
+## Privacy and external resources
+
+- The theme is front-end only. It contains no backend service, telemetry, analytics, advertising, tracking pixels, crash reporting, or AI analysis, and does not send visitor data to any third party.
+- CSS, JavaScript, and images are bundled locally; the theme uses a system font stack and does not load scripts, styles, fonts, or images from external CDNs.
+- Theme preferences (color scheme, font size, reading width, focus mode, and announcement dismissal) are stored only in the visitor's browser `localStorage` under `cxsl-theme`, `cxsl-reading`, and `cxsl-announcement:*`. The theme does not set cookies.
+- Footer links to `beian.miit.gov.cn` and `beian.mps.gov.cn` appear only when the site owner configures ICP or public-security filing numbers. Administrator-configured menu, social, friend-link, and portfolio links are external links chosen by the site owner.
+- Search, comments, and authentication are provided by Halo core or separately installed Halo plugins. Their data handling is governed by those components and the site owner's privacy policy; the theme adds no extra collection.
+- Visitors can clear site data in their browser to remove locally stored preferences. Theme settings are stored in Halo theme configuration and can be exported or deleted with Halo's theme management.
+
 ## Upgrade
 
 1. Back up the Halo database, uploaded assets, current theme settings, and any trusted custom CSS/HTML before upgrading.

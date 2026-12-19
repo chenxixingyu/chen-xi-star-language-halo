@@ -22,6 +22,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Relicensed the theme from a private license to `GPL-3.0-only` and replaced the root `LICENSE` with the GNU GPL v3.0 text. / 将主题从私有许可改为 `GPL-3.0-only`，并将根目录 `LICENSE` 替换为 GNU GPL v3.0 全文。
 - Added `homepage`, `repo`, `issues`, and author website metadata to `theme.yaml`, and updated package metadata and bilingual documentation for open-source distribution. / 在 `theme.yaml` 中补充 `homepage`、`repo`、`issues` 和作者网站元数据，并更新包元数据与双语文档以适配开源分发。
+- Documented privacy, local storage, and external-resource behavior in both READMEs. / 在中英文 README 中补充隐私、本地存储和外部资源说明。
 
 ## [1.0.2] - 2026-12-16
 
