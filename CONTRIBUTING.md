@@ -32,7 +32,7 @@ Build and verify the installable archive with:
 
 ```bash
 python3 scripts/package.py
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.3.zip
 ```
 
 If you changed the version, replace the example archive name with the actual version.
@@ -68,9 +68,9 @@ The first two do not prove the third. If you did not run a Halo runtime check, w
 - Keep generated archives out of the commit; CI uploads validated archives as workflow artifacts.
 - Address review feedback with focused changes. Do not force-push unless the maintainer explicitly requests it.
 
-### Private licensing and contribution rights
+### GPL-3.0 licensing and contribution rights
 
-This is proprietary, privately licensed software. The root [LICENSE](LICENSE), manifest, and package metadata intentionally retain all rights. Submit only original work or material you are legally authorized to contribute, and identify any third-party material and its terms. A pull request does not itself change the project's private license or grant rights to third parties; the maintainer must separately define acceptance and usage rights for contributions.
+This project is licensed under `GPL-3.0-only`. The root [LICENSE](LICENSE), manifest, and package metadata declare GPL-3.0. Submit only original work or material you are legally authorized to contribute, and identify any third-party material and its terms. By submitting a contribution, you agree to license it under GPL-3.0, consistent with the project's existing license.
 
 ## 简体中文
 
@@ -102,7 +102,7 @@ Playwright 测试使用静态本地 fixture，不会启动 Halo、渲染 Thymele
 
 ```bash
 python3 scripts/package.py
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.3.zip
 ```
 
 如果修改了版本号，请将示例中的压缩包名称替换为实际版本。
@@ -138,6 +138,6 @@ python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
 - 不要提交生成的压缩包；CI 会把验证后的压缩包作为工作流产物上传。
 - 用聚焦的修改回应审查意见。除非维护者明确要求，否则不要强制推送。
 
-### 私有许可与贡献权利
+### GPL-3.0 许可与贡献权利
 
-本项目采用私有许可。根目录 [LICENSE](LICENSE)、主题清单和包元数据统一保留所有权利。仅可提交原创内容或已获得合法授权的材料，并注明任何第三方材料及其条款。提交 Pull Request 本身不会改变项目私有许可，也不会自动向第三方授权；维护者必须另行明确贡献的接收和使用权限。
+本项目采用 `GPL-3.0-only` 许可。根目录 [LICENSE](LICENSE)、主题清单和包元数据统一声明 GPL-3.0。仅可提交原创内容或已获得合法授权的材料，并注明任何第三方材料及其条款。提交贡献即表示你同意以与本项目一致的 GPL-3.0 条款授权该贡献。

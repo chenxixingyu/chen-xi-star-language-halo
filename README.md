@@ -5,7 +5,7 @@
 ChenXiStarLanguage (宸熙星语) is a content-first, dark-technology-inspired theme for [Halo](https://halo.run). The theme manifest describes blogs, magazines, documentation, series, and portfolios in one configurable package.
 
 - **Theme ID:** `chen-xi-star-language-halo`
-- **Theme version:** `1.0.2`
+- **Theme version:** `1.0.3`
 - **Required Halo:** `>=2.26.0`
 - **Theme setting name:** `chen-xi-star-language-halo-setting`
 
@@ -148,22 +148,22 @@ python3 scripts/package.py
 Outputs are written to `dist/`:
 
 ```text
-chen-xi-star-language-halo-1.0.2.zip
-chen-xi-star-language-halo-1.0.2.zip.sha256
+chen-xi-star-language-halo-1.0.3.zip
+chen-xi-star-language-halo-1.0.3.zip.sha256
 ```
 
-The packager runs validation first, includes only runtime theme files plus the root bilingual READMEs and proprietary license, and creates a deterministic ZIP whose sole root is `chen-xi-star-language-halo/`. It excludes `.git`, `.github`, `tests`, `scripts`, `dist`, `node_modules`, Playwright configuration/results, and other development-only files.
+The packager runs validation first, includes only runtime theme files plus the root bilingual READMEs and GPL-3.0 license, and creates a deterministic ZIP whose sole root is `chen-xi-star-language-halo/`. It excludes `.git`, `.github`, `tests`, `scripts`, `dist`, `node_modules`, Playwright configuration/results, and other development-only files.
 
 Every build is checked for ZIP CRC errors, duplicate or unsafe paths, forbidden development content, and a matching SHA256 digest. To verify an existing archive and its `.sha256` sidecar without rebuilding:
 
 ```bash
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.3.zip
 ```
 
 On Linux or macOS, the digest can additionally be compared with `sha256sum`. Because the sidecar records the ZIP filename without a directory, run it from `dist/`:
 
 ```bash
-cd dist && sha256sum -c chen-xi-star-language-halo-1.0.2.zip.sha256
+cd dist && sha256sum -c chen-xi-star-language-halo-1.0.3.zip.sha256
 ```
 
 ## Optional plugins
@@ -213,11 +213,11 @@ Core content, taxonomies, links, and pagination remain server-rendered. Comments
 2. Run static validation, browser acceptance tests, packaging, and archive verification; preserve the actual output.
 3. Inspect the archive and test installation, every custom template, settings persistence, localization, optional plugins, and responsive rendering on an isolated Halo `>=2.26.0` instance.
 4. Record Halo runtime results separately from static/browser results. Never imply that CI exercised Halo unless such a job actually ran and passed.
-5. Confirm the private license, bundled-asset provenance, and distribution permission before making a release available.
+5. Confirm the GPL-3.0 license, bundled-asset provenance, and distribution permission before making a release available.
 
-## Private license and third-party rights
+## License and third-party rights
 
-This project is private and proprietary. [LICENSE](LICENSE) retains all rights in Chinese and English, `theme.yaml` declares `Private`, and the development package uses `UNLICENSED` with `private: true`. No GPL or other open-source grant is made for the theme.
+This project is licensed under the [GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`). `theme.yaml` declares `GPL-3.0`, and the development package uses `GPL-3.0-only`. You may use, modify, and redistribute the theme under the terms of GPL-3.0.
 
 No tooling can guarantee absolute non-infringement. The runtime archive contains original theme code and local assets; Playwright and axe are development-only dependencies and are not bundled. User-supplied brand images, filing-related icons, and derivative preview images require the supplier/distributor to hold the necessary rights and permissions. Third-party names, trademarks, plugins, and development tools remain subject to their own licenses. Review asset provenance and obtain legal advice before distribution where necessary.
 

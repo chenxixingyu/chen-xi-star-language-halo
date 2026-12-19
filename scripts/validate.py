@@ -247,19 +247,24 @@ class RepositoryValidator:
         license_names = [
             mapping(item).get("name") for item in sequence(spec.get("license"))
         ]
-        if license_names != ["Private"]:
-            self.error(theme_path, "spec.license must contain only the Private declaration")
-        if package.get("license") != "UNLICENSED" or package.get("private") is not True:
-            self.error(package_path, "private distribution requires license=UNLICENSED and private=true")
+        if license_names != ["GPL-3.0"]:
+            self.error(theme_path, "spec.license must declare GPL-3.0")
+        for key in ("homepage", "repo", "issues"):
+            value = spec.get(key)
+            if not isinstance(value, str) or not value.startswith("https://"):
+                self.error(theme_path, f"spec.{key} must be an https URL")
+        if package.get("license") != "GPL-3.0-only":
+            self.error(package_path, "package.json license must be GPL-3.0-only")
+        if package.get("private") is True:
+            self.error(package_path, "package.json must not mark the open-source theme private")
         license_path = self.root / "LICENSE"
         try:
             license_text = license_path.read_text(encoding="utf-8")
-            if "保留所有权利" not in license_text or "All rights reserved" not in license_text:
-                self.error(license_path, "private license must retain all rights in Chinese and English")
-            if "GNU GENERAL PUBLIC LICENSE" in license_text.upper():
-                self.error(license_path, "private distribution must not contain a GPL license grant")
+            normalized_license = " ".join(license_text.split())
+            if "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007" not in normalized_license:
+                self.error(license_path, "LICENSE must contain the GNU GPL v3.0 text")
         except (OSError, UnicodeError) as exc:
-            self.error(license_path, f"cannot read private license: {exc}")
+            self.error(license_path, f"cannot read license: {exc}")
 
     def check_settings_and_annotations(self) -> None:
         self.check_count += 1

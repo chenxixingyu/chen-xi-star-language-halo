@@ -5,7 +5,7 @@
 宸熙星语（ChenXiStarLanguage）是一款内容优先、具有暗色科技感的 [Halo](https://halo.run) 主题。主题清单将博客、杂志、文档、专题与作品集整合在同一套可配置主题中。
 
 - **主题 ID：** `chen-xi-star-language-halo`
-- **主题版本：** `1.0.2`
+- **主题版本：** `1.0.3`
 - **Halo 要求：** `>=2.26.0`
 - **主题设置名称：** `chen-xi-star-language-halo-setting`
 
@@ -148,22 +148,22 @@ python3 scripts/package.py
 输出位于 `dist/`：
 
 ```text
-chen-xi-star-language-halo-1.0.2.zip
-chen-xi-star-language-halo-1.0.2.zip.sha256
+chen-xi-star-language-halo-1.0.3.zip
+chen-xi-star-language-halo-1.0.3.zip.sha256
 ```
 
-打包器先运行校验，只包含主题运行时文件以及根目录双语 README 和私有许可证，并生成确定性的 ZIP，唯一顶层目录为 `chen-xi-star-language-halo/`。`.git`、`.github`、`tests`、`scripts`、`dist`、`node_modules`、Playwright 配置/结果及其他开发专用文件均会排除。
+打包器先运行校验，只包含主题运行时文件以及根目录双语 README 和 GPL-3.0 许可证，并生成确定性的 ZIP，唯一顶层目录为 `chen-xi-star-language-halo/`。`.git`、`.github`、`tests`、`scripts`、`dist`、`node_modules`、Playwright 配置/结果及其他开发专用文件均会排除。
 
 每次构建都会检查 ZIP CRC、重复或不安全路径、禁止打入的开发内容以及 SHA256 是否匹配。若要在不重新构建的情况下验证已有压缩包及其 `.sha256` 边车文件：
 
 ```bash
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.2.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.3.zip
 ```
 
 在 Linux 或 macOS 上还可使用系统工具比较摘要。由于边车文件只记录 ZIP 文件名，请先进入 `dist/`：
 
 ```bash
-cd dist && sha256sum -c chen-xi-star-language-halo-1.0.2.zip.sha256
+cd dist && sha256sum -c chen-xi-star-language-halo-1.0.3.zip.sha256
 ```
 
 ## 可选插件
@@ -213,11 +213,11 @@ cd dist && sha256sum -c chen-xi-star-language-halo-1.0.2.zip.sha256
 2. 运行静态校验、浏览器验收测试、打包和压缩包验证，并保留真实输出。
 3. 检查压缩包，并在隔离的 Halo `>=2.26.0` 实例中验证安装、每个自定义模板、设置持久化、本地化、可选插件和响应式渲染。
 4. 将 Halo 运行验证结果与静态/浏览器结果分开记录。除非相应任务实际运行并通过，否则不得暗示 CI 已验证 Halo。
-5. 分发前确认私有许可、内置素材来源和相应分发权限。
+5. 分发前确认 GPL-3.0 许可、内置素材来源和相应分发权限。
 
-## 私有许可与第三方权利
+## 许可与第三方权利
 
-本项目为私有、专有软件。[LICENSE](LICENSE) 以中英文保留所有权利，`theme.yaml` 声明 `Private`，开发包使用 `UNLICENSED` 和 `private: true`。主题不附带 GPL 或其他开源授权。
+本项目采用 [GNU 通用公共许可证 v3.0](LICENSE)（`GPL-3.0-only`）。`theme.yaml` 声明 `GPL-3.0`，开发包使用 `GPL-3.0-only`。你可以在 GPL-3.0 条款下使用、修改和再分发本主题。
 
 任何工具都无法保证绝对不侵权。运行时压缩包包含主题代码和本地素材；Playwright 与 axe 仅为开发依赖，不会打入主题。用户提供的品牌图片、备案相关图标及衍生预览图，需要素材提供方或分发方确认已取得必要权利和授权。第三方名称、商标、插件及开发工具仍受其各自许可约束。分发前应核查素材来源，必要时取得专业法律意见。
 

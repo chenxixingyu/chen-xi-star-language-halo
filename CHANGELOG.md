@@ -14,7 +14,14 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Verification boundary / 验证边界
 
 - Repository checks are static checks and local browser-fixture tests only; no Halo runtime test is claimed. / 仓库检查仅包括静态检查和本地浏览器 fixture 测试，不声明 Halo 运行测试已通过。
-- The manifest, package metadata, documentation, and root license consistently declare private, all-rights-reserved terms. Asset provenance and legal review remain the distributor's responsibility. / 清单、包元数据、文档和根许可证统一为私有、保留所有权利的条款；素材来源确认和法律审查仍由分发方负责。
+- The manifest, package metadata, documentation, and root license consistently declare GPL-3.0 terms. Asset provenance and legal review remain the distributor's responsibility. / 清单、包元数据、文档和根许可证统一声明 GPL-3.0 条款；素材来源确认和法律审查仍由分发方负责。
+
+## [1.0.3] - 2026-12-19
+
+### Changed / 变更
+
+- Relicensed the theme from a private license to `GPL-3.0-only` and replaced the root `LICENSE` with the GNU GPL v3.0 text. / 将主题从私有许可改为 `GPL-3.0-only`，并将根目录 `LICENSE` 替换为 GNU GPL v3.0 全文。
+- Added `homepage`, `repo`, `issues`, and author website metadata to `theme.yaml`, and updated package metadata and bilingual documentation for open-source distribution. / 在 `theme.yaml` 中补充 `homepage`、`repo`、`issues` 和作者网站元数据，并更新包元数据与双语文档以适配开源分发。
 
 ## [1.0.2] - 2026-12-16
 
@@ -54,6 +61,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Added content, taxonomy, author, archive, error, documentation, series, and portfolio template structure. / 增加内容、分类体系、作者、归档、错误、文档、专题和作品集模板结构。
 
 [Unreleased]: #unreleased--未发布
+[1.0.3]: #103---2026-12-19
 [1.0.2]: #102---2026-12-16
 [1.0.1]: #101---2026-12-15
 [1.0.0]: #100---2026-12-13

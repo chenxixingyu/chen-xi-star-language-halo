@@ -1,9 +1,8 @@
 {
   "name": "chen-xi-star-language-halo",
-  "version": "1.0.2",
-  "private": true,
+  "version": "1.0.3",
   "description": "Static browser acceptance tests for the ChenXiStarLanguage Halo theme",
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-only",
   "engines": {
     "node": ">=20"
   },

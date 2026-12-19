@@ -6,7 +6,11 @@ spec:
   displayName: 宸熙星语 ChenXiStarLanguage
   author:
     name: 宸熙星语
+    website: https://cxsl.top
   description: 暗色科技感、内容优先的 Halo 综合主题，支持博客、杂志、文档、专题与作品集。
+  homepage: https://github.com/chenxixingyu/chen-xi-star-language-halo
+  repo: https://github.com/chenxixingyu/chen-xi-star-language-halo.git
+  issues: https://github.com/chenxixingyu/chen-xi-star-language-halo/issues
   logo: /templates/assets/images/original-mascot-avatar.png
   settingName: chen-xi-star-language-halo-setting
   configMapName: chen-xi-star-language-halo-configmap
@@ -42,7 +46,8 @@ spec:
         description: 展示由分类或标签组织的专题文章目录。
         screenshot: /templates/assets/images/original-template-previews/page-series.jpg
         file: page_series.html
-  version: 1.0.2
+  version: 1.0.3
   requires: ">=2.26.0"
   license:
-    - name: Private
+    - name: GPL-3.0
+      url: https://github.com/chenxixingyu/chen-xi-star-language-halo/blob/main/LICENSE
