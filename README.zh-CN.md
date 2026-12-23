@@ -1,6 +1,6 @@
 # 宸熙星语 ChenXiStarLanguage Halo 主题
 
-[English](README.md) | [贡献指南](CONTRIBUTING.md) | [更新日志](CHANGELOG.md) | [安全策略](SECURITY.md)
+[简体中文](README.md) | [English](README.en.md) | [贡献指南](CONTRIBUTING.md) | [更新日志](CHANGELOG.md) | [安全策略](SECURITY.md)
 
 宸熙星语（ChenXiStarLanguage）是一款内容优先、具有暗色科技感的 [Halo](https://halo.run) 主题。主题清单将博客、杂志、文档、专题与作品集整合在同一套可配置主题中。
 
@@ -27,7 +27,7 @@
 
 ## 自定义模板
 
-清单声明了 7 个自定义模板，预览图位于 `templates/assets/images/screenshots/`。
+清单声明了 7 个自定义模板，预览图位于 `templates/assets/images/original-template-previews/`。
 
 | 内容类型 | 显示名称 | 模板文件 |
 | --- | --- | --- |

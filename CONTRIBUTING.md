@@ -8,7 +8,7 @@ Thank you for improving ChenXiStarLanguage. Contributions should preserve the th
 
 ### Before you start
 
-- Read the [README](README.md), [Code of Conduct](CODE_OF_CONDUCT.md), and [Security Policy](SECURITY.md).
+- Read the [README](README.en.md), [Code of Conduct](CODE_OF_CONDUCT.md), and [Security Policy](SECURITY.md).
 - Search existing issues before creating a duplicate. Use the bilingual bug or feature form.
 - Do not post credentials, private customer content, payment QR codes, or vulnerability details in public issues.
 - For a substantial behavior or configuration change, discuss the proposal in an issue first.
@@ -78,7 +78,7 @@ This project is licensed under `GPL-3.0-only`. The root [LICENSE](LICENSE), mani
 
 ### 开始之前
 
-- 阅读 [README](README.zh-CN.md)、[行为准则](CODE_OF_CONDUCT.md) 和[安全策略](SECURITY.md)。
+- 阅读 [README](README.md)、[行为准则](CODE_OF_CONDUCT.md) 和[安全策略](SECURITY.md)。
 - 创建 Issue 前先搜索已有内容，避免重复，并使用双语缺陷或功能表单。
 - 不要在公开 Issue 中提交凭据、私密用户内容、收款码或漏洞细节。
 - 对较大的行为或配置变更，请先在 Issue 中讨论方案。
