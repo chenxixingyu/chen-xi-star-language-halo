@@ -21,7 +21,7 @@ ChenXiStarLanguage (宸熙星语) is a content-first, dark-technology-inspired t
   <img src="docs/screenshots/04-series.png" alt="Series page" width="49%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/05-portfolio.png" alt="Portfolio page" width="70%" />
+  <img src="docs/screenshots/05-portfolio.png" alt="Portfolio page" width="49%" />
 </p>
 
 > **Validation scope:** this repository provides static validation, package-integrity checks, and Playwright tests against local HTML fixtures. The fixture suite does not install Halo and is not, by itself, evidence of Halo runtime integration. Separately, release 1.0.2 was deployed to and checked on the live Halo 2.27.4 production site: 26 browser tests passed, 18 routes returned their expected 200/404 responses, and 18 responsive checks found no horizontal overflow. Real iOS Safari/WeChat browsers and authenticated comment workflows still require separate verification. Before supporting another Halo version or plugin combination, repeat the runtime checks on a disposable instance with your intended content and plugins.
