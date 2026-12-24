@@ -5,7 +5,7 @@
 宸熙星语（ChenXiStarLanguage）是一款内容优先、具有暗色科技感的 [Halo](https://halo.run) 主题。主题清单将博客、杂志、文档、专题与作品集整合在同一套可配置主题中。
 
 - **主题 ID：** `chen-xi-star-language-halo`
-- **主题版本：** `1.0.5`
+- **主题版本：** `1.0.0`
 - **Halo 要求：** `>=2.26.0`
 - **主题设置名称：** `chen-xi-star-language-halo-setting`
 - **站点地址：** https://chenxixingyu.com/
@@ -24,7 +24,7 @@
   <img src="docs/screenshots/05-portfolio.png" alt="作品集页" width="49%" />
 </p>
 
-> **验证范围：** 本仓库提供静态校验、安装包完整性检查，以及基于本地 HTML fixture 的 Playwright 测试。fixture 测试本身不安装 Halo，也不能单独证明 Halo 运行集成已经通过。另外，1.0.2 已部署到线上 Halo 2.27.4 站点并完成检查：26 项浏览器测试通过，18 个路由返回预期的 200/404，18 组响应式检查未发现横向溢出。真实 iOS Safari/微信浏览器和登录后的评论流程仍需另行验证。支持其他 Halo 版本或插件组合前，请在隔离实例中使用目标内容与插件重新完成运行时检查。
+> **验证范围：** 本仓库提供静态校验、安装包完整性检查，以及基于本地 HTML fixture 的 Playwright 测试。fixture 测试本身不安装 Halo，也不能单独证明 Halo 运行集成已经通过。另外，当前版本已部署到线上 Halo 2.27.4 站点并完成检查：26 项浏览器测试通过，18 个路由返回预期的 200/404，18 组响应式检查未发现横向溢出。真实 iOS Safari/微信浏览器和登录后的评论流程仍需另行验证。支持其他 Halo 版本或插件组合前，请在隔离实例中使用目标内容与插件重新完成运行时检查。
 
 ## 功能概览
 
@@ -163,8 +163,8 @@ python3 scripts/package.py
 输出位于 `dist/`：
 
 ```text
-chen-xi-star-language-halo-1.0.5.zip
-chen-xi-star-language-halo-1.0.5.zip.sha256
+chen-xi-star-language-halo-1.0.0.zip
+chen-xi-star-language-halo-1.0.0.zip.sha256
 ```
 
 打包器先运行校验，只包含主题运行时文件以及根目录双语 README 和 GPL-3.0 许可证，并生成确定性的 ZIP，唯一顶层目录为 `chen-xi-star-language-halo/`。`.git`、`.github`、`tests`、`scripts`、`dist`、`node_modules`、Playwright 配置/结果及其他开发专用文件均会排除。
@@ -172,13 +172,13 @@ chen-xi-star-language-halo-1.0.5.zip.sha256
 每次构建都会检查 ZIP CRC、重复或不安全路径、禁止打入的开发内容以及 SHA256 是否匹配。若要在不重新构建的情况下验证已有压缩包及其 `.sha256` 边车文件：
 
 ```bash
-python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.5.zip
+python3 scripts/package.py --verify dist/chen-xi-star-language-halo-1.0.0.zip
 ```
 
 在 Linux 或 macOS 上还可使用系统工具比较摘要。由于边车文件只记录 ZIP 文件名，请先进入 `dist/`：
 
 ```bash
-cd dist && sha256sum -c chen-xi-star-language-halo-1.0.5.zip.sha256
+cd dist && sha256sum -c chen-xi-star-language-halo-1.0.0.zip.sha256
 ```
 
 ## 可选插件

@@ -46,7 +46,7 @@ spec:
         description: 展示由分类或标签组织的专题文章目录。
         screenshot: /templates/assets/images/original-template-previews/page-series.jpg
         file: page_series.html
-  version: 1.0.5
+  version: 1.0.0
   requires: ">=2.26.0"
   license:
     - name: GPL-3.0
