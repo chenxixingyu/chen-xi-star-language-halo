@@ -10,6 +10,20 @@
 - **主题设置名称：** `chen-xi-star-language-halo-setting`
 - **站点地址：** https://chenxixingyu.com/
 
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/01-home.png" alt="首页" width="49%" />
+  <img src="docs/screenshots/02-article.png" alt="文章详情页" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/03-docs.png" alt="文档页" width="49%" />
+  <img src="docs/screenshots/04-series.png" alt="专题页" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/05-portfolio.png" alt="作品集页" width="70%" />
+</p>
+
 > **验证范围：** 本仓库提供静态校验、安装包完整性检查，以及基于本地 HTML fixture 的 Playwright 测试。fixture 测试本身不安装 Halo，也不能单独证明 Halo 运行集成已经通过。另外，1.0.2 已部署到线上 Halo 2.27.4 站点并完成检查：26 项浏览器测试通过，18 个路由返回预期的 200/404，18 组响应式检查未发现横向溢出。真实 iOS Safari/微信浏览器和登录后的评论流程仍需另行验证。支持其他 Halo 版本或插件组合前，请在隔离实例中使用目标内容与插件重新完成运行时检查。
 
 ## 功能概览
